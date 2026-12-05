@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 /**
  * Card video: plays on hover (desktop) or while scrolled into view (touch).
- * If the video file is missing, a monogram placeholder stays visible.
+ * If the project has no video, its poster is shown instead; if neither exists,
+ * a monogram placeholder stays visible.
  */
 export default function ProjectMedia({
   name,
@@ -12,15 +14,18 @@ export default function ProjectMedia({
   poster,
   autoPlayInView = true,
   controls = false,
+  sizes = "(min-width: 768px) 50vw, 100vw",
 }: {
   name: string;
   video?: string;
   poster?: string;
   autoPlayInView?: boolean;
   controls?: boolean;
+  sizes?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(!video);
+  const showPoster = Boolean(poster) && (!video || failed);
 
   useEffect(() => {
     const el = ref.current;
@@ -48,11 +53,23 @@ export default function ProjectMedia({
         }
       }}
     >
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-display text-[7rem] italic leading-none text-gold-deep/30">
-          {name.charAt(0)}
-        </span>
-      </div>
+      {!showPoster && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="font-display text-[7rem] italic leading-none text-gold-deep/30">
+            {name.charAt(0)}
+          </span>
+        </div>
+      )}
+      {showPoster && (
+        <Image
+          src={poster!}
+          alt={`${name} preview`}
+          fill
+          sizes={sizes}
+          className="object-cover"
+          priority={controls}
+        />
+      )}
       {video && !failed && (
         <video
           ref={ref}

@@ -21,8 +21,17 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         href={`/projects/${project.slug}`}
         className="group block overflow-hidden rounded-[22px] border border-mist bg-white shadow-lift transition-transform duration-500 hover:-translate-y-1"
       >
-        <div className="relative aspect-[16/10] overflow-hidden">
-          <ProjectMedia name={project.name} video={project.video} poster={project.poster} />
+        <div
+          className={`relative overflow-hidden ${
+            project.video ? "aspect-[16/10]" : "aspect-square"
+          }`}
+        >
+          <ProjectMedia
+            name={project.name}
+            video={project.video}
+            poster={project.poster}
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
           <div className="absolute left-4 top-4">
             <StatusBadge slug={project.slug} hasLive={!!project.live} kind={project.kind} />
           </div>

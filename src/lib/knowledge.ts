@@ -36,7 +36,7 @@ ${skillText}
 
 PROJECTS
 ${projectText}
-He is also finishing two mobile apps: a dental app and an invoice generator app (details coming soon).
+
 
 CERTIFICATIONS
 ${profile.certifications.map((c) => `${c.name} (${c.date})`).join("; ")}

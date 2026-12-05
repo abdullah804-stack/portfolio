@@ -3,8 +3,9 @@
  * Projects page, gets its own detail page, shows up in Quick view and the chatbot
  * learns about it. Nothing else to edit.
  *
- * Fields marked TODO are placeholders for you to fill in.
- * Videos: put files in /public/videos (e.g. dealflow.mp4) and posters in /public/posters.
+ * Media: videos in /public/videos, posters and app screens in /public/posters.
+ * Web projects show the video on the card and detail page. Apps without a video use
+ * their screens (`carousel`) instead, so the detail page shows them as a gallery.
  */
 
 export type Project = {
@@ -21,6 +22,7 @@ export type Project = {
   stats: { value: string; label: string }[];
   video?: string; // short clip for the card and the full video on the detail page
   poster?: string;
+  carousel?: string[]; // app screens for projects without a video
   live?: string; // public URL; enables the Live status badge
   github?: string;
   store?: string; // APK / Play Store link for mobile apps
@@ -37,7 +39,7 @@ export const projects: Project[] = [
     problem:
       "Early-stage investors miss good startups because discovery is manual and scattered across Hacker News, Reddit, RSS feeds and the YC directory.",
     solution:
-      "DealFlow ingests those sources every day, classifies and deduplicates what it finds, ranks the candidates and routes the top ones to a committee of five specialist agents. A locked, versioned rubric turns their votes into a verdict, so the same scores always produce the same decision.",
+      "DealFlow ingests those sources every day, classifies and deduplicates what it finds, ranks the candidates and routes the top ones to five specialist agents. A locked, versioned rubric turns their votes into a verdict, so the same scores always produce the same decision.",
     how: [
       "A job runs daily at 06:00 UTC and ingests startups from four sources.",
       "Entries are classified, deduplicated and ranked.",
@@ -58,9 +60,9 @@ export const projects: Project[] = [
       { value: "4", label: "data sources" },
     ],
     video: "/videos/dealflow.mp4",
-    poster: "/posters/dealflow.jpg",
-    live: undefined, // TODO: "https://your-dealflow-url.vercel.app"
-    github: undefined, // TODO: "https://github.com/abdullah804-stack/dealflow"
+    poster: "/posters/dealflow.png",
+    live: "https://deal-flow-pearl.vercel.app",
+    github: "https://github.com/abdullah804-stack/DealFlow",
   },
   {
     slug: "fluxo",
@@ -94,9 +96,9 @@ export const projects: Project[] = [
       { value: "3", label: "input types: text, voice, image" },
     ],
     video: "/videos/fluxo.mp4",
-    poster: "/posters/fluxo.jpg",
-    live: undefined, // TODO
-    github: undefined, // TODO
+    poster: "/posters/fluxo.png",
+    live: "https://fluxo-abd-7.vercel.app",
+    github: "https://github.com/abdullah804-stack/fluxo",
   },
   {
     slug: "sheetforge",
@@ -123,15 +125,15 @@ export const projects: Project[] = [
       "CSV and XLSX export",
       "Auth.js sign-in",
     ],
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js"],
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "OpenRouter"],
     stats: [
       { value: "2", label: "import formats: XLSX, CSV" },
       { value: "2", label: "sharing roles" },
     ],
     video: "/videos/sheetforge.mp4",
-    poster: "/posters/sheetforge.jpg",
-    live: undefined, // TODO
-    github: undefined, // TODO
+    poster: "/posters/sheetforge.png",
+    live: "https://sheetforge-one.vercel.app",
+    github: "https://github.com/abdullah804-stack/sheetforge",
   },
   {
     slug: "rewrite",
@@ -148,7 +150,7 @@ export const projects: Project[] = [
       "Protect: URLs, numbers and quotes are swapped for tokens.",
       "Interpret: the LLM rewrites the text in your voice.",
       "Validate: output must pass a Zod-checked JSON schema and contain every token.",
-      "Restore: the original values go back in. Groq falls back to OpenRouter if needed.",
+      "Restore: the original values go back in. Groq falls back if needed.",
     ],
     features: [
       "Voice profiles",
@@ -164,43 +166,82 @@ export const projects: Project[] = [
       { value: "2", label: "model providers with automatic fallback" },
     ],
     video: "/videos/rewrite.mp4",
-    poster: "/posters/rewrite.jpg",
-    live: undefined, // TODO
-    github: undefined, // TODO
+    poster: "/posters/rewrite.png",
+    live: "https://rewrite-green.vercel.app",
+    github: "https://github.com/abdullah804-stack/Rewrite",
   },
   {
-    slug: "dental-app",
-    name: "Dental app", // TODO: real app name
+    slug: "cleared",
+    name: "Cleared",
     kind: "mobile",
-    tagline: "TODO: one line about what it does for patients or clinics.",
-    summary: "TODO: two sentences about the dental app.",
-    problem: "TODO: the problem it solves.",
-    solution: "TODO: how it solves it.",
-    how: ["TODO: step one", "TODO: step two", "TODO: step three"],
-    features: ["TODO: feature"],
-    stack: ["TODO"],
-    stats: [],
-    video: "/videos/dental-app.mp4",
-    poster: "/posters/dental-app.jpg",
-    store: undefined,
-    github: undefined,
+    tagline: "Describe the pain. Approve a plan. Never miss the visit.",
+    summary:
+      "An AI dental companion for Android and iOS. One sentence, in English or Urdu, becomes a dentist visit plan you approve before anything runs, then appointments and care are tracked.",
+    problem:
+      "Most people put off the dentist until the pain is unbearable: finding a clinic, guessing the cost and remembering aftercare is a hassle.",
+    solution:
+      "Cleared runs a short triage, builds a step-by-step plan (find nearby dentists, check slots, book, prepare a checklist, schedule reminders) and waits for your approval before executing. LLM output is schema-validated and limited to seven known tools, and emergency keywords bypass the AI entirely.",
+    how: [
+      "You describe the symptom in English or Urdu; Cleared asks a few triage questions.",
+      "The AI turns the answers into a plan of at most 10 steps.",
+      "Every step is validated against a Zod schema and limited to seven known tools before you see it.",
+      "You edit, delete or reorder steps, then approve; the agent executes one step at a time.",
+      "A failed step can be retried or skipped, and every visit is saved with notes and a countdown.",
+    ],
+    features: [
+      "Plan review and approval before anything runs",
+      "Emergency keywords bypass the AI with same-day guidance",
+      "Pain journal, photo timeline and cost estimator",
+      "Family profiles and a kids' brushing timer",
+      "Appointments with countdowns and reminders",
+      "Biometric lock and offline first aid",
+    ],
+    stack: ["Expo SDK 58", "Expo Router", "TypeScript", "Supabase Edge", "OpenRouter", "Zod"],
+    stats: [
+      { value: "7", label: "tools the agent can call" },
+      { value: "2", label: "languages: English and Urdu" },
+      { value: "10", label: "steps maximum per plan" },
+    ],
+    poster: "/posters/cleared.png",
+    carousel: ["/posters/cleared.png"],
+    github: "https://github.com/abdullah804-stack/Cleared",
   },
   {
-    slug: "invoice-app",
-    name: "Invoice generator", // TODO: real app name
+    slug: "invoxa",
+    name: "Invoxa",
     kind: "mobile",
-    tagline: "TODO: one line about what it does.",
-    summary: "TODO: two sentences about the invoice app.",
-    problem: "TODO: the problem it solves.",
-    solution: "TODO: how it solves it.",
-    how: ["TODO: step one", "TODO: step two", "TODO: step three"],
-    features: ["TODO: feature"],
-    stack: ["TODO"],
-    stats: [],
-    video: "/videos/invoice-app.mp4",
-    poster: "/posters/invoice-app.jpg",
-    store: undefined,
-    github: undefined,
+    tagline: "Say it. Send it. Get paid. Invoicing from your phone in under a minute.",
+    summary:
+      "A mobile-first invoicing app: type or speak a sentence, get a branded PDF invoice, share it, and track who paid and who still owes you.",
+    problem:
+      "Freelancers and small businesses invoice from their phones, but end up juggling notes, spreadsheets and payment reminders across several apps.",
+    solution:
+      "Invoxa turns a typed or spoken sentence into an editable branded PDF invoice, and keeps clients, projects, tracked time, expenses, estimates, credit notes, recurring invoices and a small team in one per-business workspace.",
+    how: [
+      "Type or say a sentence: \"2 suits for Sara, 3,500, cash on delivery, Gulberg\".",
+      "Invoxa drafts an invoice with the client, lines, tax and due date already filled in.",
+      "You edit in a live preview of exactly what the client receives and export the branded PDF.",
+      "Share it by WhatsApp, email or the share sheet; a QR code carries the payment link.",
+      "Payments, reminders and reports keep the books current, online or offline.",
+    ],
+    features: [
+      "Voice or text to a draft invoice",
+      "Branded PDF invoices, estimates and credit notes",
+      "Time tracking that bills unbilled hours in one tap",
+      "Cash flow, aging buckets and tax reports with CSV export",
+      "Recurring invoices and due-date reminders",
+      "Owner, staff and viewer roles per business",
+      "Offline draft queue with conflict review",
+    ],
+    stack: ["Expo", "Expo Router", "TypeScript", "Fastify", "MongoDB", "Zod"],
+    stats: [
+      { value: "3", label: "platforms: Android, iOS and web" },
+      { value: "3", label: "team roles" },
+      { value: "2", label: "ways to draft: type or speak" },
+    ],
+    poster: "/posters/invoxa.jpeg",
+    carousel: ["/posters/invoxa.jpeg"],
+    github: "https://github.com/abdullah804-stack/invoxa-plan",
   },
 ];
 

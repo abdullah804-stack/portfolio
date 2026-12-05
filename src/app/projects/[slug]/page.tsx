@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ProjectCarousel from "@/components/ProjectCarousel";
 import ProjectMedia from "@/components/ProjectMedia";
 import StatusBadge from "@/components/StatusBadge";
 import { ArrowIcon, ExternalIcon, GithubIcon } from "@/components/icons";
@@ -77,9 +78,18 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      <div className="mt-10 aspect-video overflow-hidden rounded-[24px] border border-mist shadow-lift">
-        <ProjectMedia name={project.name} video={project.video} poster={project.poster} controls />
-      </div>
+      {project.video ? (
+        <div className="mt-10 aspect-video overflow-hidden rounded-[24px] border border-mist shadow-lift">
+          <ProjectMedia name={project.name} video={project.video} poster={project.poster} controls />
+        </div>
+      ) : (
+        <div className="mt-10">
+          <ProjectCarousel
+            name={project.name}
+            images={project.carousel ?? (project.poster ? [project.poster] : [])}
+          />
+        </div>
+      )}
 
       {project.stats.length > 0 && (
         <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-mist py-8 md:grid-cols-3">
