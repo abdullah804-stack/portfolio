@@ -28,7 +28,7 @@ export default function GithubStrip({ user }: { user: string }) {
     <div className="glass rounded-[26px] p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-silver">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-silver">
             <GithubIcon />
           </span>
           <p className="text-silver/75">

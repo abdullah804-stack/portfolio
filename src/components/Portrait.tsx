@@ -92,7 +92,7 @@ export default function Portrait() {
           className="absolute -inset-[2px] rounded-[36px] bg-[conic-gradient(from_180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.02)_25%,rgba(255,255,255,0.4)_50%,rgba(255,255,255,0.02)_75%,rgba(255,255,255,0.6))] opacity-70 animate-[spin-slow_18s_linear_infinite]"
         />
 
-        <div className="relative overflow-hidden rounded-[34px] border border-white/12 bg-[#0A0C11] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_50px_120px_-60px_rgba(0,0,0,1)]">
+        <div className="relative overflow-hidden rounded-[34px] border border-white/15 bg-[#0A0C11] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_50px_120px_-60px_rgba(0,0,0,1)]">
           <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_100%,rgba(255,255,255,0.12),transparent_58%)]" />
 
           <div className="relative aspect-[1168/1347] w-full">
@@ -141,7 +141,7 @@ export default function Portrait() {
             )}
 
             <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-              <div className="absolute -inset-y-12 w-1/3 animate-[sweep_7s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/12 to-transparent blur-md" />
+              <div className="absolute -inset-y-12 w-1/3 animate-[sweep_7s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/15 to-transparent blur-md" />
               <div className="absolute inset-x-0 h-20 animate-[scanline_9s_linear_infinite] bg-gradient-to-b from-transparent via-white/[0.07] to-transparent" />
             </div>
 

@@ -56,7 +56,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                 </>
               ) : null}
             </p>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-silver transition duration-300 group-hover:border-white group-hover:bg-white group-hover:text-ink">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-silver transition duration-300 group-hover:border-white group-hover:bg-white group-hover:text-ink">
               <ArrowIcon className="h-4 w-4" />
             </span>
           </div>

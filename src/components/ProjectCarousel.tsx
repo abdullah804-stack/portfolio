@@ -70,7 +70,7 @@ export default function ProjectCarousel({
                 <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/12 bg-black/55 px-3 py-1 font-mono text-[11px] text-silver backdrop-blur-xl">
+            <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[11px] text-silver backdrop-blur-xl">
               {String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
           </>

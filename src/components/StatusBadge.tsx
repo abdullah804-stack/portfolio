@@ -40,7 +40,7 @@ export default function StatusBadge({
   }, [slug, hasLive]);
 
   const shell =
-    "inline-flex items-center gap-2 rounded-full border border-white/12 bg-black/45 px-2.5 py-1 font-mono text-[10px] text-silver backdrop-blur-xl";
+    "inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 font-mono text-[10px] text-silver backdrop-blur-xl";
 
   if (!hasLive) {
     return <span className={shell}>{kind === "mobile" ? "Mobile app" : "Coming online"}</span>;

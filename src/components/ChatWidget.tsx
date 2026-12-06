@@ -24,7 +24,7 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 300, damping: 32 }}
-            className="fixed inset-0 z-[70] flex flex-col bg-ink md:inset-auto md:bottom-24 md:right-6 md:h-[600px] md:w-[400px] md:overflow-hidden md:rounded-[26px] md:border md:border-white/12 md:shadow-lift"
+            className="fixed inset-0 z-[70] flex flex-col bg-ink md:inset-auto md:bottom-24 md:right-6 md:h-[600px] md:w-[400px] md:overflow-hidden md:rounded-[26px] md:border md:border-white/15 md:shadow-lift"
           >
             <header className="flex items-center justify-between border-b border-white/[0.08] bg-white/[0.04] px-5 py-4">
               <div>

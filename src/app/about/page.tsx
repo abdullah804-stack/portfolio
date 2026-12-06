@@ -99,7 +99,7 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="group glass flex h-full flex-col gap-4 rounded-[24px] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/25"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-silver transition group-hover:bg-white group-hover:text-ink">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-silver transition group-hover:bg-white group-hover:text-ink">
                   <Icon />
                 </span>
                 <span className="font-display text-xl text-pearl">{label}</span>

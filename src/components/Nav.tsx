@@ -88,7 +88,7 @@ export default function Nav() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-label={open ? "Close menu" : "Open menu"}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-pearl md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-pearl md:hidden"
             >
               {open ? (
                 <CloseIcon />
