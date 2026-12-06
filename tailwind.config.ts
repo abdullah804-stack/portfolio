@@ -5,22 +5,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        pearl: "#F6F7F9",
-        ink: "#0F1D3A",
-        gold: {
-          DEFAULT: "#B8924F",
-          deep: "#8E6C32",
-          soft: "#EAD9B8",
-        },
-        mist: "#E3E7EE",
-        slate: "#5B6679",
+        ink: "#06070A",
+        coal: "#0A0C11",
+        graphite: "#101319",
+        pearl: "#F3F5F8",
+        silver: "#C7CED8",
+        chrome: "#8B94A1",
+        slate: "#8B94A1",
+        line: "rgba(255,255,255,0.10)",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
-        body: ["var(--font-body)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      maxWidth: {
+        shell: "1280px",
       },
       boxShadow: {
-        lift: "0 1px 2px rgba(15,29,58,.04), 0 18px 40px -18px rgba(15,29,58,.22)",
+        glass:
+          "inset 0 1px 0 rgba(255,255,255,0.10), 0 40px 90px -55px rgba(0,0,0,0.95)",
+        lift: "0 30px 70px -35px rgba(0,0,0,0.9)",
+        glow: "0 0 80px -20px rgba(255,255,255,0.35)",
       },
     },
   },

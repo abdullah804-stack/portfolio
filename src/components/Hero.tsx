@@ -3,98 +3,100 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Portrait from "./Portrait";
+import TypedName from "./TypedName";
 import { ArrowIcon, DownloadIcon } from "./icons";
 import { profile } from "@/data/profile";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function MaskWord({ children, delay }: { children: string; delay: number }) {
-  return (
-    <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-      <motion.span
-        className="sheen inline-block"
-        initial={{ y: "110%" }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.9, delay, ease }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
-}
-
 export default function Hero() {
-  const [first, last] = profile.name.split(" ");
-
   return (
-    <section className="mx-auto grid min-h-[calc(100dvh-12rem)] max-w-6xl items-center gap-6 px-6 pt-2 md:grid-cols-[1.1fr_0.9fr] md:gap-10 md:px-10">
-      <div className="order-2 md:order-1">
-        {profile.available && (
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-mist bg-white px-4 py-1.5 text-sm text-slate"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="ping-soft absolute inset-0 rounded-full bg-emerald-500" />
-              <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
+    <section className="relative mx-auto grid min-h-[calc(100dvh-76px)] max-w-shell items-center gap-14 px-5 py-14 md:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6 lg:py-10">
+      <div className="relative">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mb-7 flex flex-wrap items-center gap-3"
+        >
+          {profile.available && (
+            <span className="glass inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-[13px] text-pearl">
+              <span className="relative flex h-2 w-2">
+                <span className="ping-soft absolute inset-0 rounded-full bg-emerald-400" />
+                <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Open to work
             </span>
-            Open to work
-          </motion.p>
-        )}
-
-        <h1 className="font-display text-[3.4rem] font-medium leading-[0.98] tracking-tight sm:text-7xl md:text-[5.4rem]">
-          <MaskWord delay={0.35}>{first}</MaskWord>
-          <br />
-          <MaskWord delay={0.5}>{last}</MaskWord>
-        </h1>
+          )}
+          <span className="font-mono text-[11px] text-chrome">{profile.location}</span>
+        </motion.div>
 
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mb-3 font-mono text-xs text-chrome"
+        >
+          <span className="text-silver/50">~/portfolio</span> $ whoami
+        </motion.p>
+
+        <TypedName />
+
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0, duration: 0.8, ease }}
-          className="mt-6 font-display text-2xl italic text-gold-deep md:text-3xl"
+          transition={{ duration: 0.8, delay: 1.5, ease }}
+          className="mt-6 font-display text-[1.65rem] italic leading-tight text-silver md:text-3xl"
         >
           {profile.title}
         </motion.p>
 
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.15, duration: 0.8, ease }}
-          className="mt-4 max-w-md text-lg leading-relaxed text-slate"
+          transition={{ duration: 0.8, delay: 1.65, ease }}
+          className="mt-4 max-w-[30rem] text-[1.05rem] leading-relaxed text-silver/70"
         >
           {profile.line}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.3, duration: 0.8, ease }}
-          className="mt-8 flex flex-wrap gap-3"
+          transition={{ duration: 0.8, delay: 1.8, ease }}
+          className="mt-9 flex flex-wrap items-center gap-3"
         >
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-white transition hover:bg-[#1b2d57]"
-          >
-            View projects
+          <Link href="/projects" className="btn btn-primary">
+            View work
             <ArrowIcon />
           </Link>
-          <a
-            href={profile.cvUrl}
-            download
-            className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3 text-ink transition hover:border-gold"
-          >
+          <a href={profile.cvUrl} download className="btn btn-ghost">
             <DownloadIcon />
             Download CV
           </a>
         </motion.div>
+
+        <motion.ul
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 2 }}
+          className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] text-chrome"
+        >
+          <li>Next.js + TypeScript</li>
+          <li>LLM pipelines</li>
+          <li>PostgreSQL</li>
+          <li>Vercel</li>
+        </motion.ul>
       </div>
 
-      <div className="order-1 md:order-2">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.15 }}
+        className="relative lg:pl-6"
+      >
         <Portrait />
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -239,8 +239,8 @@ export const projects: Project[] = [
       { value: "3", label: "team roles" },
       { value: "2", label: "ways to draft: type or speak" },
     ],
-    poster: "/posters/invoxa.jpeg",
-    carousel: ["/posters/invoxa.jpeg"],
+    poster: "/posters/invoxa.png",
+    carousel: ["/posters/invoxa.png"],
     github: "https://github.com/abdullah804-stack/invoxa-plan",
   },
 ];

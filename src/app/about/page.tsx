@@ -11,23 +11,35 @@ const links = [
   { label: "GitHub", value: profile.githubUser, href: profile.github, Icon: GithubIcon },
 ];
 
+function SectionLabel({ index, children }: { index: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.07] pb-4">
+      <h2 className="font-display text-3xl text-pearl md:text-4xl">{children}</h2>
+      <span className="font-mono text-[11px] text-chrome">{index}</span>
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 md:px-10">
-      <h1 className="font-display text-5xl font-medium tracking-tight md:text-7xl">About</h1>
-      <p className="mt-6 max-w-2xl text-xl leading-relaxed text-slate">{profile.summary}</p>
+    <div className="mx-auto max-w-shell px-5 pb-24 pt-14 md:px-8 md:pt-20">
+      <header className="max-w-3xl">
+        <p className="font-mono text-[11px] text-chrome">profile</p>
+        <h1 className="chrome-text mt-4 font-display text-6xl leading-[0.92] md:text-8xl">About</h1>
+        <p className="mt-6 text-lg leading-relaxed text-silver/75 md:text-xl">{profile.summary}</p>
+      </header>
 
       <section className="mt-16" aria-labelledby="skills">
-        <h2 id="skills" className="font-display text-3xl italic text-gold-deep">
-          Skills
-        </h2>
-        <div className="mt-6 grid gap-x-12 gap-y-9 md:grid-cols-2">
+        <div id="skills">
+          <SectionLabel index="01">Skills</SectionLabel>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
           {profile.skills.map((g) => (
-            <div key={g.group}>
-              <h3 className="font-display text-2xl font-medium">{g.group}</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
+            <div key={g.group} className="glass rounded-[24px] p-6">
+              <h3 className="font-display text-2xl text-pearl">{g.group}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {g.items.map((s) => (
-                  <li key={s} className="rounded-full border border-mist bg-white px-3.5 py-1.5 text-sm">
+                  <li key={s} className="chip">
                     {s}
                   </li>
                 ))}
@@ -37,38 +49,47 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mt-16 grid gap-10 md:grid-cols-2">
+      <section className="mt-16 grid gap-10 md:grid-cols-2" aria-label="Certifications and education">
         <div>
-          <h2 className="font-display text-3xl italic text-gold-deep">Certifications</h2>
-          <ul className="mt-5 space-y-3">
+          <SectionLabel index="02">Certifications</SectionLabel>
+          <ul className="mt-5">
             {profile.certifications.map((c) => (
-              <li key={c.name} className="flex items-baseline justify-between gap-4 border-b border-mist pb-3">
-                <span>{c.name}</span>
-                <span className="shrink-0 text-sm text-slate">{c.date}</span>
+              <li
+                key={c.name}
+                className="flex items-baseline justify-between gap-4 border-b border-white/[0.06] py-4"
+              >
+                <span className="text-silver/80">{c.name}</span>
+                <span className="shrink-0 font-mono text-[11px] text-chrome">{c.date}</span>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-3xl italic text-gold-deep">Education</h2>
-          <p className="mt-5 font-display text-2xl font-medium">{profile.education.degree}</p>
-          <p className="mt-1 text-slate">{profile.education.school}</p>
-          <p className="mt-1 text-slate">{profile.education.years}</p>
+          <SectionLabel index="03">Education</SectionLabel>
+          <div className="mt-5 glass rounded-[24px] p-6">
+            <p className="font-display text-2xl text-pearl">{profile.education.degree}</p>
+            <p className="mt-2 text-silver/65">{profile.education.school}</p>
+            <p className="mt-1 font-mono text-[11px] text-chrome">{profile.education.years}</p>
+          </div>
         </div>
       </section>
 
       <section className="mt-16" aria-labelledby="activity">
-        <h2 id="activity" className="mb-5 font-display text-3xl italic text-gold-deep">
-          Shipping lately
-        </h2>
-        <GithubStrip user={profile.githubUser} />
+        <div id="activity">
+          <SectionLabel index="04">Shipping lately</SectionLabel>
+        </div>
+        <div className="mt-6">
+          <GithubStrip user={profile.githubUser} />
+        </div>
       </section>
 
       <section className="mt-16" aria-labelledby="contact">
-        <h2 id="contact" className="font-display text-3xl italic text-gold-deep">
-          Contact
-        </h2>
-        <p className="mt-3 text-slate">Based in {profile.location}. Open to full stack AI and LLM engineering roles.</p>
+        <div id="contact">
+          <SectionLabel index="05">Contact</SectionLabel>
+        </div>
+        <p className="mt-5 max-w-xl text-silver/65">
+          Based in {profile.location}. Open to full stack AI and LLM engineering roles.
+        </p>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {links.map(({ label, value, href, Icon }) => (
             <li key={label}>
@@ -76,20 +97,18 @@ export default function AboutPage() {
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col gap-3 rounded-[20px] border border-mist bg-white p-5 transition hover:-translate-y-1 hover:border-gold"
+                className="group glass flex h-full flex-col gap-4 rounded-[24px] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/25"
               >
-                <Icon className="text-gold-deep" />
-                <span className="font-display text-xl">{label}</span>
-                <span className="break-all text-sm text-slate">{value}</span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-silver transition group-hover:bg-white group-hover:text-ink">
+                  <Icon />
+                </span>
+                <span className="font-display text-xl text-pearl">{label}</span>
+                <span className="break-all font-mono text-[11px] leading-relaxed text-chrome">{value}</span>
               </a>
             </li>
           ))}
         </ul>
-        <a
-          href={profile.cvUrl}
-          download
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-white transition hover:bg-[#1b2d57]"
-        >
+        <a href={profile.cvUrl} download className="btn btn-primary mt-8">
           <DownloadIcon /> Download CV
         </a>
       </section>

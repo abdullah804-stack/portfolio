@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Card video: plays on hover (desktop) or while scrolled into view (touch).
- * If the project has no video, its poster is shown instead; if neither exists,
- * a monogram placeholder stays visible.
+ * Posters and videos are contained, never cropped. With no video the poster is
+ * shown; with neither, a monogram placeholder stays visible.
  */
 export default function ProjectMedia({
   name,
@@ -14,7 +14,7 @@ export default function ProjectMedia({
   poster,
   autoPlayInView = true,
   controls = false,
-  sizes = "(min-width: 768px) 50vw, 100vw",
+  sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
 }: {
   name: string;
   video?: string;
@@ -44,7 +44,7 @@ export default function ProjectMedia({
 
   return (
     <div
-      className="relative h-full w-full overflow-hidden bg-gradient-to-br from-white via-gold-soft/60 to-[#d9bd88]/70"
+      className="relative h-full w-full overflow-hidden bg-graphite"
       onMouseEnter={() => !controls && ref.current?.play().catch(() => {})}
       onMouseLeave={() => {
         if (!controls && ref.current) {
@@ -53,23 +53,25 @@ export default function ProjectMedia({
         }
       }}
     >
-      {!showPoster && (
+      {!showPoster && !video && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-display text-[7rem] italic leading-none text-gold-deep/30">
+          <span className="font-display text-[7rem] italic leading-none text-white/10">
             {name.charAt(0)}
           </span>
         </div>
       )}
+
       {showPoster && (
         <Image
           src={poster!}
           alt={`${name} preview`}
           fill
           sizes={sizes}
-          className="object-cover"
+          className="object-contain"
           priority={controls}
         />
       )}
+
       {video && !failed && (
         <video
           ref={ref}
@@ -81,7 +83,7 @@ export default function ProjectMedia({
           playsInline
           preload={controls ? "metadata" : "none"}
           onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-contain"
         />
       )}
     </div>

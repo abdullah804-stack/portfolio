@@ -1,26 +1,68 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
 /**
- * Arch-shaped portrait on a slow gold sunburst. The photo opens through an iris
- * reveal and tilts gently toward the pointer. Drop your photo at /public/me.png
- * (a cut-out or plain-background photo, portrait orientation, about 900x1100).
+ * The portrait assembles itself: the photo is split into glass shards that fly
+ * in from the edges, lock together, and then hand over to the crisp image.
+ * Drop your cut-out photo at /public/me.png (transparent background works best).
  */
+
+const COLS = 6;
+const ROWS = 8;
+
+function noise(i: number) {
+  const v = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return v - Math.floor(v);
+}
+
+const pieces = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const col = i % COLS;
+  const row = Math.floor(i / COLS);
+  const cx = (col + 0.5) / COLS - 0.5;
+  const cy = (row + 0.5) / ROWS - 0.5;
+  const len = Math.hypot(cx, cy) || 1;
+  return {
+    i,
+    col,
+    row,
+    x: (cx / len) * 190 + (noise(i) - 0.5) * 70,
+    y: (cy / len) * 150 + (noise(i + 11) - 0.5) * 70,
+    rotate: (noise(i + 5) - 0.5) * 32,
+    delay: 0.18 + row * 0.07 + col * 0.012 + noise(i + 3) * 0.06,
+  };
+});
+
+const tags = [
+  { label: "Next.js", className: "left-[-14%] top-[18%]", delay: 0.2 },
+  { label: "LLM pipelines", className: "right-[-16%] top-[42%]", delay: 0.35 },
+  { label: "PostgreSQL", className: "left-[-10%] bottom-[16%]", delay: 0.5 },
+];
+
 export default function Portrait() {
   const ref = useRef<HTMLDivElement>(null);
-  const [missing, setMissing] = useState(false);
+  const reduce = useReducedMotion();
+  const [settled, setSettled] = useState(false);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 90, damping: 18 });
-  const sy = useSpring(my, { stiffness: 90, damping: 18 });
+  const sx = useSpring(mx, { stiffness: 80, damping: 20 });
+  const sy = useSpring(my, { stiffness: 80, damping: 20 });
 
-  const rotateY = useTransform(sx, [-0.5, 0.5], [-7, 7]);
-  const rotateX = useTransform(sy, [-0.5, 0.5], [6, -6]);
-  const haloX = useTransform(sx, [-0.5, 0.5], [18, -18]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [6, -6]);
+  const rotateX = useTransform(sy, [-0.5, 0.5], [-5, 5]);
+  const haloX = useTransform(sx, [-0.5, 0.5], [22, -22]);
   const haloY = useTransform(sy, [-0.5, 0.5], [18, -18]);
+
+  useEffect(() => {
+    if (reduce) {
+      setSettled(true);
+      return;
+    }
+    const t = setTimeout(() => setSettled(true), 2350);
+    return () => clearTimeout(t);
+  }, [reduce]);
 
   function onMove(e: React.PointerEvent) {
     const r = ref.current?.getBoundingClientRect();
@@ -29,45 +71,108 @@ export default function Portrait() {
     my.set((e.clientY - r.top) / r.height - 0.5);
   }
 
-  function onLeave() {
-    mx.set(0);
-    my.set(0);
-  }
-
   return (
     <div
       ref={ref}
       onPointerMove={onMove}
-      onPointerLeave={onLeave}
-      className="relative mx-auto flex aspect-[4/5] w-full max-w-[460px] items-center justify-center"
-      style={{ perspective: 1200 }}
+      onPointerLeave={() => {
+        mx.set(0);
+        my.set(0);
+      }}
+      className="relative mx-auto w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[430px]"
+      style={{ perspective: 1400 }}
     >
-      <motion.div style={{ x: haloX, y: haloY }} className="pointer-events-none absolute inset-[-28%]">
-        <div className="glow absolute inset-0" />
-        <div className="sunburst absolute inset-0" />
+      <motion.div style={{ x: haloX, y: haloY }} className="pointer-events-none absolute -inset-16 -z-10">
+        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.16),transparent_62%)] blur-3xl" />
       </motion.div>
 
-      <motion.div
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        initial={{ clipPath: "circle(0% at 50% 42%)" }}
-        animate={{ clipPath: "circle(80% at 50% 42%)" }}
-        transition={{ duration: 1.5, delay: 0.5, ease: [0.76, 0, 0.24, 1] }}
-        className="relative h-[88%] w-[74%] overflow-hidden rounded-t-full rounded-b-[28px] border border-white/80 bg-gradient-to-b from-white to-gold-soft shadow-lift"
-      >
-        {missing ? (
-          <div className="flex h-full w-full items-center justify-center">
-            <span className="font-display text-8xl italic text-gold-deep">MA</span>
+      <motion.div style={{ rotateX, rotateY, transformStyle: "preserve-3d" }} className="relative">
+        <div
+          aria-hidden
+          className="absolute -inset-[2px] rounded-[36px] bg-[conic-gradient(from_180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.02)_25%,rgba(255,255,255,0.4)_50%,rgba(255,255,255,0.02)_75%,rgba(255,255,255,0.6))] opacity-70 animate-[spin-slow_18s_linear_infinite]"
+        />
+
+        <div className="relative overflow-hidden rounded-[34px] border border-white/12 bg-[#0A0C11] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_50px_120px_-60px_rgba(0,0,0,1)]">
+          <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_100%,rgba(255,255,255,0.12),transparent_58%)]" />
+
+          <div className="relative aspect-[1168/1347] w-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/me.png"
+              alt="Portrait of Muhammad Abdullah"
+              width={1168}
+              height={1347}
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
+                settled ? "opacity-100" : "opacity-0"
+              }`}
+            />
+
+            {!reduce && !settled && (
+              <div aria-hidden className="absolute inset-0">
+                {pieces.map((p) => (
+                  <motion.span
+                    key={p.i}
+                    initial={{
+                      opacity: 0,
+                      x: p.x,
+                      y: p.y,
+                      rotate: p.rotate,
+                      scale: 1.25,
+                      filter: "blur(8px)",
+                    }}
+                    animate={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" }}
+                    transition={{ duration: 0.95, delay: p.delay, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute"
+                    style={{
+                      left: `${(p.col * 100) / COLS}%`,
+                      top: `${(p.row * 100) / ROWS}%`,
+                      width: `${100 / COLS + 0.4}%`,
+                      height: `${100 / ROWS + 0.4}%`,
+                      backgroundImage: "url(/me.png)",
+                      backgroundSize: `${COLS * 100}% ${ROWS * 100}%`,
+                      backgroundPosition: `${(p.col / (COLS - 1)) * 100}% ${
+                        (p.row / (ROWS - 1)) * 100
+                      }%`,
+                      backgroundRepeat: "no-repeat",
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute -inset-y-12 w-1/3 animate-[sweep_7s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/12 to-transparent blur-md" />
+              <div className="absolute inset-x-0 h-20 animate-[scanline_9s_linear_infinite] bg-gradient-to-b from-transparent via-white/[0.07] to-transparent" />
+            </div>
+
+            <span aria-hidden className="pointer-events-none absolute left-5 top-5 h-6 w-6 rounded-tl-lg border-l border-t border-white/25" />
+            <span aria-hidden className="pointer-events-none absolute right-5 top-5 h-6 w-6 rounded-tr-lg border-r border-t border-white/25" />
+
+            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/35 px-4 py-2.5 backdrop-blur-xl">
+              <span className="font-mono text-[11px] text-silver">Multan, Pakistan</span>
+              <span className="flex items-center gap-2 font-mono text-[11px] text-chrome">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="ping-soft absolute inset-0 rounded-full bg-emerald-400" />
+                  <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                </span>
+                open to work
+              </span>
+            </div>
           </div>
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src="/me.png"
-            alt="Portrait of Muhammad Abdullah"
-            className="h-full w-full object-cover object-top"
-            onError={() => setMissing(true)}
-          />
-        )}
+        </div>
       </motion.div>
+
+      {tags.map((t) => (
+        <motion.span
+          key={t.label}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.7 + t.delay, duration: 0.7 }}
+          className={`glass-soft absolute hidden rounded-full px-3.5 py-1.5 font-mono text-[11px] text-silver lg:block ${t.className}`}
+        >
+          {t.label}
+        </motion.span>
+      ))}
     </div>
   );
 }

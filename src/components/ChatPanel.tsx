@@ -65,11 +65,11 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
 
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5" aria-live="polite">
+      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-6" aria-live="polite">
         {messages.length === 0 ? (
           <div>
-            <p className="font-display text-3xl font-medium leading-tight">Ask anything about Abdullah.</p>
-            <p className="mt-2 text-slate">
+            <p className="font-display text-3xl leading-tight text-pearl">Ask anything about Abdullah.</p>
+            <p className="mt-2 text-silver/60">
               Skills, projects, stack, education. Answers come from his CV and portfolio only.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -77,7 +77,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
                 <button
                   key={c}
                   onClick={() => send(c)}
-                  className="rounded-full border border-mist bg-white px-4 py-3 text-sm transition hover:border-gold"
+                  className="glass-soft rounded-full px-4 py-2.5 text-left text-sm text-silver transition hover:border-white/25 hover:text-pearl"
                 >
                   {c}
                 </button>
@@ -88,11 +88,13 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           messages.map((m, i) => (
             <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
               <p
-                className={`max-w-[86%] whitespace-pre-wrap rounded-2xl px-4 py-3 leading-relaxed ${
-                  m.role === "user" ? "bg-ink text-white" : "border border-mist bg-white text-ink"
+                className={`max-w-[86%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${
+                  m.role === "user"
+                    ? "bg-pearl text-ink"
+                    : "border border-white/10 bg-white/[0.05] text-silver"
                 }`}
               >
-                {m.content || <span className="text-slate">Thinking</span>}
+                {m.content || <span className="text-chrome">Thinking…</span>}
               </p>
             </div>
           ))
@@ -105,7 +107,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           e.preventDefault();
           send(input);
         }}
-        className="flex items-center gap-2 border-t border-mist bg-white/80 p-3"
+        className="flex items-center gap-2 border-t border-white/[0.08] bg-white/[0.03] p-3"
       >
         <input
           value={input}
@@ -113,13 +115,13 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           maxLength={400}
           placeholder="Ask about skills, projects or availability"
           aria-label="Your question"
-          className="min-w-0 flex-1 rounded-full border border-mist bg-pearl px-5 py-3 text-base outline-none transition focus:border-gold"
+          className="min-w-0 flex-1 rounded-full border border-white/10 bg-black/40 px-5 py-3 text-base text-pearl outline-none transition placeholder:text-chrome/70 focus:border-white/35"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
           aria-label="Send"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white transition hover:bg-[#1b2d57] disabled:opacity-40"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-pearl text-ink transition hover:bg-white disabled:opacity-40"
         >
           <SendIcon />
         </button>
