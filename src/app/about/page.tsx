@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import GithubStrip from "@/components/GithubStrip";
+import AboutStats from "@/components/AboutStats";
+import SkillsShowcase from "@/components/SkillsShowcase";
+import { projects } from "@/data/projects";
 import { GithubIcon, LinkedinIcon, MailIcon, DownloadIcon } from "@/components/icons";
 import { profile } from "@/data/profile";
 
@@ -27,26 +30,21 @@ export default function AboutPage() {
         <p className="font-mono text-[11px] text-chrome">profile</p>
         <h1 className="chrome-text mt-4 font-display text-6xl leading-[0.92] md:text-8xl">About</h1>
         <p className="mt-6 text-lg leading-relaxed text-silver/75 md:text-xl">{profile.summary}</p>
+        <AboutStats
+          items={[
+            { value: profile.skills.reduce((n, g) => n + g.items.length, 0), label: "tools in the stack" },
+            { value: profile.skills.length, label: "skill areas" },
+            { value: projects.length, label: "products shipped" },
+            { value: profile.certifications.length, label: "certifications" },
+          ]}
+        />
       </header>
 
       <section className="mt-16" aria-labelledby="skills">
         <div id="skills">
           <SectionLabel index="01">Skills</SectionLabel>
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {profile.skills.map((g) => (
-            <div key={g.group} className="glass rounded-[24px] p-6">
-              <h3 className="font-display text-2xl text-pearl">{g.group}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {g.items.map((s) => (
-                  <li key={s} className="chip">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <SkillsShowcase />
       </section>
 
       <section className="mt-16 grid gap-10 md:grid-cols-2" aria-label="Certifications and education">
@@ -56,9 +54,15 @@ export default function AboutPage() {
             {profile.certifications.map((c) => (
               <li
                 key={c.name}
-                className="flex items-baseline justify-between gap-4 border-b border-white/[0.06] py-4"
+                className="group flex items-baseline justify-between gap-4 border-b border-white/[0.06] py-4 transition-colors duration-300 hover:border-accent/30"
               >
-                <span className="text-silver/80">{c.name}</span>
+                <span className="flex items-baseline gap-2.5 text-silver/80 transition-colors duration-300 group-hover:text-pearl">
+                  <span
+                    aria-hidden
+                    className="h-1 w-1 shrink-0 rounded-full bg-accent/60 transition-transform duration-300 group-hover:scale-150"
+                  />
+                  {c.name}
+                </span>
                 <span className="shrink-0 font-mono text-[11px] text-chrome">{c.date}</span>
               </li>
             ))}

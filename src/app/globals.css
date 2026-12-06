@@ -179,6 +179,26 @@ body {
   animation: accent-breathe 11s ease-in-out infinite;
 }
 
+/* Toolkit marquee: fades at both edges and pauses on hover. */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  animation: marquee 52s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* Mobile cards: the device hovers a few pixels so the shell feels physical. */
 .phone-float {
   animation: phone-float 8s ease-in-out infinite;
@@ -370,6 +390,7 @@ body {
   .portrait-idle,
   .accent-breathe,
   .phone-float,
+  .marquee-track,
   .text-shimmer,
   .typing-dot {
     animation: none;
