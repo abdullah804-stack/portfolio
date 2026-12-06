@@ -11,21 +11,17 @@ export default function ProjectsPage() {
   return (
     <div className="mx-auto max-w-shell px-5 pb-28 pt-14 md:px-8 md:pt-20">
       <header className="relative max-w-3xl">
-        <div
-          aria-hidden
-          className="absolute -left-5 top-2 hidden h-24 w-px bg-gradient-to-b from-accent/70 via-white/20 to-transparent md:block"
-        />
-        <p className="flex items-center gap-2 font-mono text-[11px] text-chrome">
+        <p className="label flex items-center gap-2">
           <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
           index — {String(projects.length).padStart(2, "0")} products
         </p>
-        <h1 className="mt-4 font-display text-5xl leading-[0.95] text-pearl md:text-7xl">
+        <h1 className="mt-4 font-display text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.95] tracking-[-0.035em] text-pearl">
           Selected work
         </h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-silver/70">
+        <p className="mt-5 max-w-xl text-[17px] leading-[1.65] text-silver">
           Products I designed, built and shipped, from the data model to the deployed interface.
         </p>
-        <ul className="mt-8 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-chrome">
+        <ul className="mt-8 flex flex-wrap items-center gap-2">
           <li className="chip">{web.length} web products</li>
           <li className="chip">{mobile.length} mobile apps</li>
           <li className="chip">Built end to end</li>
@@ -34,19 +30,20 @@ export default function ProjectsPage() {
 
       {web.length > 0 && (
         <section className="mt-16 md:mt-20" aria-labelledby="web-heading">
-          <div className="mb-7 flex items-end justify-between gap-4 border-b border-white/[0.07] pb-4">
+          <div className="mb-7 flex items-end justify-between gap-4 border-b border-line pb-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent/85">01 — Web</p>
-              <h2 id="web-heading" className="mt-2 font-display text-2xl text-pearl md:text-3xl">
+              <p className="label text-accent">01 — Web</p>
+              <h2
+                id="web-heading"
+                className="mt-2 font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.02em] text-pearl"
+              >
                 End-to-end products
               </h2>
-              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-silver/55">
+              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-silver">
                 Full-stack builds with live data, authentication and deployed interfaces.
               </p>
             </div>
-            <span className="shrink-0 font-mono text-[11px] text-chrome">
-              {String(web.length).padStart(2, "0")}
-            </span>
+            <span className="stats-nums label shrink-0">{String(web.length).padStart(2, "0")}</span>
           </div>
           <div className="grid items-stretch gap-5 md:grid-cols-2 md:gap-6">
             {web.map((p, i) => (
@@ -58,19 +55,20 @@ export default function ProjectsPage() {
 
       {mobile.length > 0 && (
         <section className="mt-16 md:mt-24" aria-labelledby="mobile-heading">
-          <div className="mb-7 flex items-end justify-between gap-4 border-b border-white/[0.07] pb-4">
+          <div className="mb-7 flex items-end justify-between gap-4 border-b border-line pb-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent/85">02 — Mobile</p>
-              <h2 id="mobile-heading" className="mt-2 font-display text-2xl text-pearl md:text-3xl">
+              <p className="label text-accent">02 — Mobile</p>
+              <h2
+                id="mobile-heading"
+                className="mt-2 font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.02em] text-pearl"
+              >
                 Mobile apps
               </h2>
-              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-silver/55">
+              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-silver">
                 Native-feeling apps for Android and iOS, from onboarding to the last screen.
               </p>
             </div>
-            <span className="shrink-0 font-mono text-[11px] text-chrome">
-              {String(mobile.length).padStart(2, "0")}
-            </span>
+            <span className="stats-nums label shrink-0">{String(mobile.length).padStart(2, "0")}</span>
           </div>
           <div className="grid items-stretch gap-5 md:grid-cols-2 md:gap-6">
             {mobile.map((p, i) => (

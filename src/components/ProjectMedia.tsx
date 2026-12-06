@@ -55,7 +55,7 @@ export default function ProjectMedia({
     >
       {!showPoster && !video && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-display text-[7rem] italic leading-none text-white/10">
+          <span className="font-display text-[7rem] font-semibold leading-none tracking-[-0.04em] text-white/10">
             {name.charAt(0)}
           </span>
         </div>

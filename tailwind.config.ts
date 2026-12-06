@@ -5,30 +5,35 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#06070A",
-        coal: "#0A0C11",
-        graphite: "#101319",
-        pearl: "#F3F5F8",
-        silver: "#C7CED8",
-        chrome: "#8B94A1",
-        slate: "#8B94A1",
-        line: "rgba(255,255,255,0.10)",
-        // Single cool accent used only as fine detailing across the silver/black system.
-        accent: "#5B8CFF",
+        ink: "#0B0B0C",
+        coal: "#101012",
+        graphite: "#131315",
+        raised: "#1A1A1D",
+        pearl: "#F4F1EA",
+        silver: "#CFCBC3",
+        chrome: "#A3A09A",
+        slate: "#A3A09A",
+        line: "rgba(255,255,255,0.08)",
+        // The single accent: acid lime, used only as fine detail.
+        accent: "#C6F432",
+        "accent-ink": "#0B0B0C",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
         shell: "1280px",
       },
+      borderRadius: {
+        card: "20px",
+        media: "14px",
+        frame: "28px",
+      },
       boxShadow: {
-        glass:
-          "inset 0 1px 0 rgba(255,255,255,0.10), 0 40px 90px -55px rgba(0,0,0,0.95)",
-        lift: "0 30px 70px -35px rgba(0,0,0,0.9)",
-        glow: "0 0 80px -20px rgba(255,255,255,0.35)",
+        card: "0 24px 60px -30px rgba(0,0,0,0.8)",
+        accent: "0 0 60px -30px rgba(198,244,50,0.35)",
       },
     },
   },

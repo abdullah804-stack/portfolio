@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { profile } from "@/data/profile";
+import { useSpotlight } from "@/lib/useSpotlight";
+import Reveal from "./Reveal";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const segmentColors = ["#F3F5F8", "#C7CED8", "#5B8CFF", "#9AA3B0", "#E6EBF2", "#7C8698"];
+// A lime-to-neutral ramp; the first area always gets the accent.
+const segmentColors = ["#C6F432", "#9BBF28", "#F4F1EA", "#CFCBC3", "#A3A09A", "#6F6C66"];
 
 function GroupIcon({ group, className }: { group: string; className?: string }) {
   const p = {
@@ -97,6 +100,7 @@ function TotalCounter({ to }: { to: number }) {
 
 export default function SkillsShowcase() {
   const reduce = useReducedMotion();
+  const onSpotlight = useSpotlight<HTMLDivElement>();
   const groups = profile.skills;
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   const max = Math.max(...groups.map((g) => g.items.length));
@@ -120,12 +124,12 @@ export default function SkillsShowcase() {
     <div className="mt-8">
       <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
         {/* Depth by area: bars race to their count when scrolled into view. */}
-        <div className="glass rounded-[26px] p-6 md:p-7">
+        <div className="card rounded-card p-6 md:p-7">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-2xl text-pearl">Where the depth sits</h3>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-chrome">
-              tools per area
-            </span>
+            <h3 className="font-display text-[clamp(1.35rem,2.4vw,1.6rem)] font-semibold tracking-[-0.02em] text-pearl">
+              Where the depth sits
+            </h3>
+            <span className="label">tools per area</span>
           </div>
 
           <ul className="mt-6 space-y-4">
@@ -136,7 +140,7 @@ export default function SkillsShowcase() {
                     <GroupIcon group={s.group} className="h-4 w-4 text-chrome" />
                     {s.group}
                   </span>
-                  <span className="font-mono text-[11px] text-chrome">{s.count}</span>
+                  <span className="stats-nums font-mono text-[12px] text-chrome">{s.count}</span>
                 </div>
                 <div className="mt-2 h-[5px] overflow-hidden rounded-full bg-white/[0.06]">
                   <motion.div
@@ -145,10 +149,7 @@ export default function SkillsShowcase() {
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 1, delay: i * 0.08, ease }}
                     className="h-full rounded-full"
-                    style={{
-                      backgroundImage: `linear-gradient(90deg, rgba(255,255,255,0.35), ${s.color})`,
-                      boxShadow: `0 0 14px -4px ${s.color}`,
-                    }}
+                    style={{ backgroundColor: s.color }}
                   />
                 </div>
               </li>
@@ -157,12 +158,12 @@ export default function SkillsShowcase() {
         </div>
 
         {/* Share donut: each segment sweeps in, then the legend fades up. */}
-        <div className="glass flex flex-col justify-between rounded-[26px] p-6 md:p-7">
+        <div className="card flex flex-col justify-between rounded-card p-6 md:p-7">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-2xl text-pearl">Stack mix</h3>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-chrome">
-              {groups.length} areas
-            </span>
+            <h3 className="font-display text-[clamp(1.35rem,2.4vw,1.6rem)] font-semibold tracking-[-0.02em] text-pearl">
+              Stack mix
+            </h3>
+            <span className="label">{groups.length} areas</span>
           </div>
 
           <div className="relative mx-auto my-6">
@@ -187,23 +188,23 @@ export default function SkillsShowcase() {
               ))}
             </svg>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <TotalCounter to={total} />
-              <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-chrome">
-                tools in use
+              <span className="stats-nums font-display text-4xl font-semibold leading-none text-pearl">
+                <TotalCounter to={total} />
               </span>
+              <span className="label mt-1.5 text-center">tools in use</span>
             </div>
           </div>
 
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
             {segments.map((s) => (
-              <li key={s.group} className="flex items-center gap-2 text-[11px] text-silver/70">
+              <li key={s.group} className="flex items-center gap-2 text-[12px] text-silver">
                 <span
                   aria-hidden
                   className="h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{ backgroundColor: s.color }}
                 />
                 <span className="truncate">{s.group}</span>
-                <span className="ml-auto font-mono text-[10px] text-chrome">
+                <span className="stats-nums ml-auto font-mono text-[12px] text-chrome">
                   {Math.round(s.share * 100)}%
                 </span>
               </li>
@@ -212,65 +213,51 @@ export default function SkillsShowcase() {
         </div>
       </div>
 
-      {/* Toolkit marquee: reads as a living list of everything in the stack. */}
-      <div className="marquee relative mt-4 overflow-hidden rounded-[20px] border border-white/[0.07] bg-white/[0.025] py-3">
+      {/* Toolkit marquee: a living list of everything in the stack. */}
+      <div className="marquee relative mt-4 overflow-hidden rounded-media border border-line bg-graphite py-3">
         <div className="marquee-track flex w-max items-center gap-6">
           {[...flat, ...flat].map((item, i) => (
             <span
               key={`${item}-${i}`}
               aria-hidden={i >= flat.length}
-              className="flex items-center gap-2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-chrome"
+              className="flex items-center gap-2 whitespace-nowrap font-mono text-[12px] uppercase tracking-[0.14em] text-chrome"
             >
-              <span className="h-1 w-1 rounded-full bg-accent/60" />
+              <span className="h-1 w-1 rounded-full bg-accent" />
               {item}
             </span>
           ))}
         </div>
       </div>
 
-      {/* The full stack, grouped, with icons and hover light. */}
+      {/* The full stack, grouped, with icons and a cursor spotlight. */}
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {groups.map((g, i) => (
-          <motion.div
-            key={g.group}
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.65, delay: (i % 2) * 0.08, ease }}
-            className="group glass relative overflow-hidden rounded-[24px] p-6 transition duration-500 hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_40px_70px_-55px_rgba(255,255,255,0.5),0_0_50px_-34px_rgba(91,140,255,0.7)]"
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(91,140,255,0.22),transparent_70%)] opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
-            />
+          <Reveal key={g.group} delay={(i % 2) * 0.07} className="h-full">
+            <div onPointerMove={onSpotlight} className="card-interactive group h-full rounded-card p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-white/10 bg-white/[0.04] text-silver transition duration-500 group-hover:border-accent/40 group-hover:bg-accent/10 group-hover:text-pearl">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-line bg-raised text-silver transition-colors duration-300 group-hover:border-accent/40 group-hover:text-pearl">
                   <GroupIcon group={g.group} />
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl leading-tight text-pearl">{g.group}</h3>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-chrome">
-                    {g.items.length} tools
-                  </p>
+                  <h3 className="font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.02em] text-pearl">
+                    {g.group}
+                  </h3>
+                  <p className="label mt-1">{g.items.length} tools</p>
                 </div>
               </div>
-              <span className="mt-1 font-mono text-[10px] text-chrome/60">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              <span className="stats-nums label opacity-60">{String(i + 1).padStart(2, "0")}</span>
             </div>
 
             <ul className="mt-5 flex flex-wrap gap-2">
               {g.items.map((s) => (
-                <li
-                  key={s}
-                  className="chip transition-colors duration-300 hover:border-accent/40 hover:text-pearl"
-                >
+                <li key={s} className="chip">
                   {s}
                 </li>
               ))}
             </ul>
-          </motion.div>
+            </div>
+          </Reveal>
         ))}
       </div>
     </div>

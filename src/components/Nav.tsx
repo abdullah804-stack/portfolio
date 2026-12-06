@@ -22,15 +22,15 @@ export default function Nav() {
   return (
     <header className="no-print fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
       <motion.div
-        initial={{ y: 96, opacity: 0 }}
+        initial={{ y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.35, type: "spring", stiffness: 210, damping: 24 }}
-        className="glass-silver relative mx-auto w-full max-w-[430px] rounded-[22px] p-1.5 sm:max-w-[500px] sm:p-2"
+        transition={{ delay: 0.3, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="glass relative mx-auto w-full max-w-[430px] overflow-hidden rounded-full p-1.5 sm:max-w-[500px]"
       >
         <motion.span
           aria-hidden
           style={{ scaleX: progress }}
-          className="absolute inset-x-8 top-0 h-px origin-left bg-gradient-to-r from-transparent via-accent/70 to-transparent"
+          className="absolute inset-x-8 top-0 h-px origin-left bg-accent"
         />
 
         <nav aria-label="Main" className="flex items-center justify-between gap-1">
@@ -41,14 +41,14 @@ export default function Nav() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex-1 rounded-[16px] px-2 py-2.5 text-center text-[12.5px] font-medium transition-colors sm:text-[13px] ${
-                  active ? "text-pearl" : "text-ink/60 hover:text-ink"
+                className={`relative flex-1 rounded-full px-2 py-2.5 text-center text-[13px] font-medium transition-colors duration-200 ${
+                  active ? "text-accent-ink" : "text-chrome hover:text-pearl"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="dock-pill"
-                    className="absolute inset-0 rounded-[16px] bg-ink shadow-[0_12px_26px_-16px_rgba(0,0,0,0.95),inset_0_-1px_0_rgba(91,140,255,0.6)]"
+                    className="absolute inset-0 rounded-full bg-accent"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}

@@ -28,7 +28,7 @@ function Dots() {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="typing-dot h-1.5 w-1.5 rounded-full bg-silver/80"
+          className="typing-dot h-1.5 w-1.5 rounded-full bg-silver"
           style={{ animationDelay: `${i * 0.16}s` }}
         />
       ))}
@@ -49,7 +49,7 @@ function Inline({ text }: { text: string }) {
         }
         if (part.startsWith("`") && part.endsWith("`")) {
           return (
-            <code key={i} className="rounded bg-black/40 px-1.5 py-0.5 font-mono text-[13px] text-silver">
+            <code key={i} className="rounded bg-black/50 px-1.5 py-0.5 font-mono text-[13px] text-silver">
               {part.slice(1, -1)}
             </code>
           );
@@ -73,7 +73,7 @@ function Rich({ text }: { text: string }) {
       <ul key={`ul-${key}`} className="my-2 space-y-1.5">
         {items.map((item, i) => (
           <li key={i} className="flex gap-2">
-            <span aria-hidden className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-accent/70" />
+            <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-accent" />
             <span>
               <Inline text={item} />
             </span>
@@ -208,34 +208,32 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
+            transition={{ duration: 0.5, ease }}
             className="flex flex-col items-start"
           >
             <div className="relative">
-              <span aria-hidden className="absolute -inset-2 rounded-full bg-accent/20 blur-xl" />
+              <span aria-hidden className="absolute -inset-3 rounded-full bg-accent/15 blur-2xl" />
               <Image
                 src="/bot.svg"
                 alt="Abdullah's AI assistant"
                 width={76}
                 height={76}
                 priority
-                className="relative h-[76px] w-[76px] rounded-full ring-1 ring-white/15"
+                className="relative h-[76px] w-[76px] rounded-full ring-1 ring-line"
               />
-              <span className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full border-2 border-ink bg-emerald-400" />
+              <span className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full border-2 border-graphite bg-accent" />
             </div>
 
-            <h3 className="mt-5 font-display text-[2.1rem] leading-[0.98] text-pearl">
+            <h3 className="mt-5 font-display text-[2.1rem] font-semibold leading-[1] tracking-[-0.03em] text-pearl">
               Ask anything
               <br />
-              <span className="italic text-silver">about Abdullah.</span>
+              <span className="text-silver">about Abdullah.</span>
             </h3>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-silver/60">
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-silver">
               Skills, projects, stack, education. Answers come from his CV and portfolio only.
             </p>
 
-            <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-chrome/70">
-              try one
-            </p>
+            <p className="label mt-6">try one</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {chips.map((c, i) => (
                 <motion.button
@@ -244,8 +242,8 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
                   onClick={() => send(c)}
                   initial={reduce ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: 0.1 + i * 0.07, ease }}
-                  className="glass-soft rounded-full px-4 py-2.5 text-left text-[13px] leading-snug text-silver transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:text-pearl"
+                  transition={{ duration: 0.4, delay: 0.1 + i * 0.07, ease }}
+                  className="rounded-full border border-line bg-raised px-4 py-2.5 text-left text-[13px] leading-snug text-silver transition-colors duration-200 hover:border-accent/40 hover:text-pearl"
                 >
                   {c}
                 </motion.button>
@@ -258,21 +256,21 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           m.role === "user" ? (
             <motion.div
               key={m.id}
-              initial={reduce ? false : { opacity: 0, y: 10 }}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease }}
+              transition={{ duration: 0.3, ease }}
               className="flex justify-end"
             >
-              <div className="max-w-[86%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-pearl px-4 py-3 text-[15px] leading-relaxed text-ink shadow-[0_18px_40px_-30px_rgba(255,255,255,0.8)]">
+              <div className="max-w-[86%] whitespace-pre-wrap rounded-2xl rounded-br-md border border-line bg-raised px-4 py-3 text-[15px] leading-relaxed text-pearl">
                 {m.content}
               </div>
             </motion.div>
           ) : (
             <motion.div
               key={m.id}
-              initial={reduce ? false : { opacity: 0, y: 10 }}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease }}
+              transition={{ duration: 0.3, ease }}
               className="group/msg flex items-start gap-3"
             >
               <Image
@@ -280,21 +278,24 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
                 alt=""
                 width={30}
                 height={30}
-                className="mt-0.5 h-[30px] w-[30px] shrink-0 rounded-full ring-1 ring-white/15"
+                className="mt-0.5 h-[30px] w-[30px] shrink-0 rounded-full ring-1 ring-line"
               />
               <div className="min-w-0 flex-1">
-                <p className="mb-1.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-chrome">
+                <p className="mb-1.5 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-chrome">
                   Assistant
                   {busy && i === messages.length - 1 && !waiting && (
                     <span className="h-1 w-1 animate-pulse rounded-full bg-accent" />
                   )}
                 </p>
-                <div className="rounded-2xl rounded-tl-md border border-white/10 bg-white/[0.05] px-4 py-3 text-silver/90">
+                <div className="rounded-2xl rounded-tl-md border border-line px-4 py-3 text-silver">
                   {m.content ? (
                     <>
                       <Rich text={m.content} />
                       {busy && i === messages.length - 1 && (
-                        <span aria-hidden className="caret ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] bg-accent" />
+                        <span
+                          aria-hidden
+                          className="ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] animate-pulse bg-accent"
+                        />
                       )}
                     </>
                   ) : waiting ? (
@@ -305,7 +306,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
                   <button
                     type="button"
                     onClick={() => copy(m.id, m.content)}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 font-mono text-[10px] text-chrome/70 opacity-0 transition hover:text-pearl focus-visible:opacity-100 group-hover/msg:opacity-100"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 font-mono text-[12px] text-chrome opacity-0 transition-colors duration-200 hover:text-pearl focus-visible:opacity-100 group-hover/msg:opacity-100"
                     aria-label="Copy answer"
                   >
                     {copied === m.id ? <CheckIcon className="h-3 w-3" /> : <CopyIcon className="h-3 w-3" />}
@@ -321,16 +322,16 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease }}
-            className="rounded-2xl border border-rose-400/25 bg-rose-400/[0.06] p-4"
+            transition={{ duration: 0.3, ease }}
+            className="rounded-card border border-rose-400/25 bg-rose-400/[0.06] p-4"
           >
-            <p className="text-[13.5px] leading-relaxed text-silver/85">{error}</p>
+            <p className="text-[13.5px] leading-relaxed text-silver">{error}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {lastUser && (
                 <button
                   type="button"
                   onClick={() => send("", { retry: true })}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-silver transition hover:border-accent/50 hover:text-pearl"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-raised px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-silver transition-colors duration-200 hover:border-accent/50 hover:text-pearl"
                 >
                   <RefreshIcon className="h-3 w-3" />
                   try again
@@ -338,7 +339,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
               )}
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-chrome transition hover:border-white/30 hover:text-pearl"
+                className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-chrome transition-colors duration-200 hover:border-white/30 hover:text-pearl"
               >
                 email instead
               </a>
@@ -354,9 +355,9 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           e.preventDefault();
           send(input);
         }}
-        className="border-t border-white/[0.08] bg-white/[0.03] p-3"
+        className="border-t border-line bg-coal/60 p-3"
       >
-        <div className="flex items-end gap-2 rounded-[22px] border border-white/10 bg-black/45 px-2 py-1.5 transition focus-within:border-accent/40 focus-within:bg-black/60 focus-within:shadow-[0_0_0_3px_rgba(91,140,255,0.08)]">
+        <div className="flex items-end gap-2 rounded-card border border-line bg-coal px-2 py-1.5 transition-colors duration-200 focus-within:border-accent/40">
           <textarea
             ref={inputRef}
             value={input}
@@ -371,14 +372,14 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
             maxLength={400}
             placeholder="Ask about skills, projects or availability"
             aria-label="Your question"
-            className="max-h-32 min-w-0 flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-pearl outline-none placeholder:text-chrome/70"
+            className="max-h-32 min-w-0 flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-pearl outline-none placeholder:text-chrome"
           />
           {busy ? (
             <button
               type="button"
               onClick={() => abortRef.current?.abort()}
               aria-label="Stop replying"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-silver transition duration-300 hover:border-white/40 hover:text-pearl"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-silver transition-colors duration-200 hover:border-white/30 hover:text-pearl"
             >
               <StopIcon />
             </button>
@@ -387,13 +388,13 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
               type="submit"
               disabled={!input.trim()}
               aria-label="Send"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pearl text-ink transition duration-300 hover:bg-white disabled:opacity-35"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink transition-colors duration-200 hover:bg-[#d3fa53] disabled:opacity-35"
             >
               <SendIcon />
             </button>
           )}
         </div>
-        <p className="mt-2 text-center font-mono text-[10px] text-chrome/70">
+        <p className="mt-2 text-center font-mono text-[12px] text-chrome">
           grounded in his CV and projects · enter to send
         </p>
       </form>
