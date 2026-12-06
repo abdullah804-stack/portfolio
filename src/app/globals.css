@@ -179,6 +179,26 @@ body {
   animation: accent-breathe 11s ease-in-out infinite;
 }
 
+/* Mobile cards: the device hovers a few pixels so the shell feels physical. */
+.phone-float {
+  animation: phone-float 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.group:hover .phone-float {
+  animation-play-state: paused;
+}
+
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translate3d(0, 3px, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
 .group:hover .portrait-idle {
   animation-play-state: paused;
 }
@@ -349,6 +369,7 @@ body {
   .drift,
   .portrait-idle,
   .accent-breathe,
+  .phone-float,
   .text-shimmer,
   .typing-dot {
     animation: none;
