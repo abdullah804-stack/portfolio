@@ -22,7 +22,13 @@ export default function ChatPage() {
           <span className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full border-2 border-ink bg-emerald-400" />
         </div>
         <div className="min-w-0">
-          <p className="font-mono text-[11px] text-chrome">assistant — online</p>
+          <p className="flex items-center gap-2 font-mono text-[11px] text-chrome">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="ping-soft absolute inset-0 rounded-full bg-emerald-400" />
+              <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            </span>
+            assistant — online
+          </p>
           <h1 className="mt-1 font-display text-4xl leading-none text-pearl md:text-5xl">
             Ask about Abdullah
           </h1>

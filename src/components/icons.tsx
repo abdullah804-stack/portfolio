@@ -84,6 +84,32 @@ export const LinkedinIcon = ({ className }: P) => (
   </svg>
 );
 
+export const CopyIcon = ({ className }: P) => (
+  <svg {...base} width={16} height={16} className={className}>
+    <rect x="9" y="9" width="11" height="11" rx="2" />
+    <path d="M15 5.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h.5" />
+  </svg>
+);
+
+export const CheckIcon = ({ className }: P) => (
+  <svg {...base} width={16} height={16} className={className}>
+    <path d="m5 12.5 4.5 4.5L19 7" />
+  </svg>
+);
+
+export const RefreshIcon = ({ className }: P) => (
+  <svg {...base} width={16} height={16} className={className}>
+    <path d="M20 5v5h-5" />
+    <path d="M20 10a8 8 0 1 0-2.4 7.1" />
+  </svg>
+);
+
+export const StopIcon = ({ className }: P) => (
+  <svg {...base} width={16} height={16} className={className}>
+    <rect x="7" y="7" width="10" height="10" rx="1.6" fill="currentColor" stroke="none" />
+  </svg>
+);
+
 export const MailIcon = ({ className }: P) => (
   <svg {...base} width={20} height={20} className={className}>
     <rect x="3.5" y="5.5" width="17" height="13" rx="2" />

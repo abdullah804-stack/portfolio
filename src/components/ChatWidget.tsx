@@ -67,7 +67,10 @@ export default function ChatWidget() {
           aria-label="Open AI chat"
           className="group fixed bottom-[96px] right-4 z-50 h-14 w-14 rounded-full transition-transform duration-300 hover:scale-105 md:bottom-[108px] md:right-6 lg:bottom-6"
         >
-          <span className="absolute inset-0 rounded-full bg-emerald-400/20 blur-md transition-opacity duration-500 group-hover:opacity-100 md:opacity-70" />
+          <span className="absolute inset-0 rounded-full bg-accent/25 blur-md transition-opacity duration-500 group-hover:opacity-100 md:opacity-70" />
+          <span className="pointer-events-none absolute right-16 top-1/2 hidden -translate-y-1/2 whitespace-nowrap rounded-full border border-white/[0.12] bg-black/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-silver opacity-0 backdrop-blur-xl transition-opacity duration-300 group-hover:opacity-100 md:block">
+            ask my AI
+          </span>
           <Image
             src="/bot.svg"
             alt=""
