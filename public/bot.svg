@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="AI assistant">
+  <defs>
+    <linearGradient id="bot-body" x1="24" y1="34" x2="104" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2C323C"/>
+      <stop offset="0.55" stop-color="#12161C"/>
+      <stop offset="1" stop-color="#05060A"/>
+    </linearGradient>
+    <linearGradient id="bot-rim" x1="16" y1="22" x2="112" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.42" stop-color="#C7CED8"/>
+      <stop offset="0.68" stop-color="#8B94A1"/>
+      <stop offset="1" stop-color="#F3F5F8"/>
+    </linearGradient>
+    <radialGradient id="bot-glow">
+      <stop stop-color="#7CF6C3" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#7CF6C3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="#0A0C11"/>
+  <circle cx="64" cy="64" r="59" stroke="url(#bot-rim)" stroke-width="2" opacity="0.55"/>
+  <path d="M64 22v12" stroke="url(#bot-rim)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="64" cy="18" r="5.5" fill="#0A0C11" stroke="url(#bot-rim)" stroke-width="2"/>
+  <circle cx="64" cy="18" r="2.2" fill="#7CF6C3"/>
+  <rect x="27" y="36" width="74" height="58" rx="19" fill="url(#bot-body)" stroke="url(#bot-rim)" stroke-width="2"/>
+  <rect x="34" y="43" width="60" height="18" rx="9" fill="#FFFFFF" opacity="0.05"/>
+  <circle cx="49" cy="65" r="13" fill="url(#bot-glow)" opacity="0.45"/>
+  <circle cx="79" cy="65" r="13" fill="url(#bot-glow)" opacity="0.45"/>
+  <circle cx="49" cy="65" r="7.5" fill="#06070A" stroke="url(#bot-rim)" stroke-width="1.5"/>
+  <circle cx="79" cy="65" r="7.5" fill="#06070A" stroke="url(#bot-rim)" stroke-width="1.5"/>
+  <circle cx="49" cy="65" r="3.1" fill="#7CF6C3"/>
+  <circle cx="79" cy="65" r="3.1" fill="#7CF6C3"/>
+  <path d="M53 81c3.4 3.4 7.3 5 11 5s7.6-1.6 11-5" stroke="url(#bot-rim)" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="19" y="55" width="6" height="16" rx="3" fill="#1A1F27" stroke="url(#bot-rim)" stroke-width="1.4"/>
+  <rect x="103" y="55" width="6" height="16" rx="3" fill="#1A1F27" stroke="url(#bot-rim)" stroke-width="1.4"/>
+</svg>

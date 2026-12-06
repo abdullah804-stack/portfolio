@@ -16,11 +16,13 @@ export type Project = {
   summary: string;
   problem: string;
   solution: string;
+  challenges: { title: string; body: string }[];
   how: string[];
   features: string[];
   stack: string[];
   stats: { value: string; label: string }[];
   video?: string; // short clip for the card and the full video on the detail page
+  videoAspect?: "landscape" | "portrait"; // portrait clips get a phone frame
   poster?: string;
   carousel?: string[]; // app screens for projects without a video
   live?: string; // public URL; enables the Live status badge
@@ -40,6 +42,20 @@ export const projects: Project[] = [
       "Early-stage investors miss good startups because discovery is manual and scattered across Hacker News, Reddit, RSS feeds and the YC directory.",
     solution:
       "DealFlow ingests those sources every day, classifies and deduplicates what it finds, ranks the candidates and routes the top ones to five specialist agents. A locked, versioned rubric turns their votes into a verdict, so the same scores always produce the same decision.",
+    challenges: [
+      {
+        title: "A committee that cannot drift",
+        body: "LLM agents are persuasive but inconsistent. I locked the rubric, made the weighted vote deterministic, and added parity tests that fail whenever identical scores produce different verdicts.",
+      },
+      {
+        title: "Noisy, duplicated discovery",
+        body: "Four sources surface the same startup in different words. Entries are classified and deduplicated before ranking, so the committee only ever reads clean candidates.",
+      },
+      {
+        title: "Decisions you can audit",
+        body: "Each verdict stores the agents' disagreement history and exports as a PDF memo, so an investment decision can still be defended months later.",
+      },
+    ],
     how: [
       "A job runs daily at 06:00 UTC and ingests startups from four sources.",
       "Entries are classified, deduplicated and ranked.",
@@ -75,6 +91,20 @@ export const projects: Project[] = [
       "Small businesses take orders over WhatsApp in mixed languages, voice notes and screenshots, then retype everything by hand.",
     solution:
       "Fluxo reads each message, extracts the order with a confidence score per field, and drops it on a live dashboard. The AI only interprets: it never writes SQL or executes code.",
+    challenges: [
+      {
+        title: "One inbox, three languages",
+        body: "Orders arrive as English, Urdu or Hindi text, voice notes and payment screenshots. Voice runs through Whisper and images through a vision model, and every field comes back with its own confidence score instead of one guessed answer.",
+      },
+      {
+        title: "An AI that cannot corrupt the books",
+        body: "The model only interprets. It never writes SQL or executes code, so a bad completion can at worst produce a rejected order rather than a broken database.",
+      },
+      {
+        title: "A dashboard that feels live",
+        body: "Instead of polling, validated orders stream to the board over Server-Sent Events, so a new order appears the moment the webhook finishes extracting it.",
+      },
+    ],
     how: [
       "A customer sends text, a voice note or a payment screenshot to the business number.",
       "The webhook receives it; voice goes through Whisper and images through a vision model.",
@@ -111,6 +141,20 @@ export const projects: Project[] = [
       "Teams run their business out of spreadsheets that are hard to share safely and impossible to turn into real tools.",
     solution:
       "An LLM proposes a JSON Application Definition (entities, metrics, charts). It is schema-validated, then rendered by a fixed, deterministic runtime backed by PostgreSQL, so the model never generates code that runs.",
+    challenges: [
+      {
+        title: "Spreadsheets with no schema",
+        body: "Every upload looks different. The LLM proposes an Application Definition of entities, metrics and charts, which is then validated before anything is stored.",
+      },
+      {
+        title: "Generated apps without generated code",
+        body: "The model never writes the app. A fixed runtime renders the validated definition on PostgreSQL, so an odd prompt can change the layout but never the execution path.",
+      },
+      {
+        title: "Sharing without leaking the sheet",
+        body: "Auth.js sessions plus viewer and editor roles decide what a link can do, so a client can read a dashboard without editing the underlying records.",
+      },
+    ],
     how: [
       "You upload an XLSX or CSV file.",
       "The LLM proposes a JSON Application Definition.",
@@ -146,6 +190,20 @@ export const projects: Project[] = [
       "AI rewriting tools quietly change URLs, figures and quotations, which makes them risky for serious writing.",
     solution:
       "Rewrite protects URLs, numbers and quotes by tokenising them before the model sees the text, then verifies and restores them afterwards. If validation fails, it retries automatically.",
+    challenges: [
+      {
+        title: "Facts that must survive the rewrite",
+        body: "URLs, numbers and quotations are tokenised before the model sees the text and restored afterwards, so a rewrite can change the voice without changing a figure or a link.",
+      },
+      {
+        title: "Output that fails validation",
+        body: "Every reply must pass a Zod-checked JSON schema and still contain each protected token. When it does not, the request retries, and Groq takes over if the first provider keeps failing.",
+      },
+      {
+        title: "Reviewing by sentence, not by vibe",
+        body: "Because the editor shows a sentence-level diff with claims flagged, the writer accepts or rejects each change instead of trusting a whole-document rewrite.",
+      },
+    ],
     how: [
       "Protect: URLs, numbers and quotes are swapped for tokens.",
       "Interpret: the LLM rewrites the text in your voice.",
@@ -181,6 +239,20 @@ export const projects: Project[] = [
       "Most people put off the dentist until the pain is unbearable: finding a clinic, guessing the cost and remembering aftercare is a hassle.",
     solution:
       "Cleared runs a short triage, builds a step-by-step plan (find nearby dentists, check slots, book, prepare a checklist, schedule reminders) and waits for your approval before executing. LLM output is schema-validated and limited to seven known tools, and emergency keywords bypass the AI entirely.",
+    challenges: [
+      {
+        title: "Nothing runs before approval",
+        body: "Health is not a place for autonomous surprises. The plan is validated, limited to seven known tools and ten steps, and shown for editing before a single step executes.",
+      },
+      {
+        title: "When the pain is urgent today",
+        body: "Emergency keywords skip the model and return same-day guidance immediately, so the safest path is also the fastest one.",
+      },
+      {
+        title: "Two languages, one triage flow",
+        body: "English and Urdu input run through the same triage questions and the same plan schema, so the rest of the app never has to special-case a language.",
+      },
+    ],
     how: [
       "You describe the symptom in English or Urdu; Cleared asks a few triage questions.",
       "The AI turns the answers into a plan of at most 10 steps.",
@@ -202,6 +274,8 @@ export const projects: Project[] = [
       { value: "2", label: "languages: English and Urdu" },
       { value: "10", label: "steps maximum per plan" },
     ],
+    video: "/videos/cleared-promo.mp4",
+    videoAspect: "portrait",
     poster: "/posters/cleared.png",
     carousel: ["/posters/cleared.png"],
     github: "https://github.com/abdullah804-stack/Cleared",
@@ -217,6 +291,20 @@ export const projects: Project[] = [
       "Freelancers and small businesses invoice from their phones, but end up juggling notes, spreadsheets and payment reminders across several apps.",
     solution:
       "Invoxa turns a typed or spoken sentence into an editable branded PDF invoice, and keeps clients, projects, tracked time, expenses, estimates, credit notes, recurring invoices and a small team in one per-business workspace.",
+    challenges: [
+      {
+        title: "An invoice in under a minute",
+        body: "The draft is built from one typed or spoken sentence: client, lines, tax and due date arrive filled in, and the live preview shows exactly what the client will receive.",
+      },
+      {
+        title: "Working without a connection",
+        body: "Drafts queue offline and sync later, with a conflict review step, because freelancers invoice from places where the network drops.",
+      },
+      {
+        title: "Money needs exact, shared state",
+        body: "A Fastify API and MongoDB keep one workspace per business, while Zod-validated payloads protect totals, the branded PDF and the QR payment link from malformed mobile input.",
+      },
+    ],
     how: [
       "Type or say a sentence: \"2 suits for Sara, 3,500, cash on delivery, Gulberg\".",
       "Invoxa drafts an invoice with the client, lines, tax and due date already filled in.",
@@ -239,6 +327,8 @@ export const projects: Project[] = [
       { value: "3", label: "team roles" },
       { value: "2", label: "ways to draft: type or speak" },
     ],
+    video: "/videos/invoxa-promo.mp4",
+    videoAspect: "portrait",
     poster: "/posters/invoxa.png",
     carousel: ["/posters/invoxa.png"],
     github: "https://github.com/abdullah804-stack/invoxa-plan",

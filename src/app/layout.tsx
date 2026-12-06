@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
 
         <Nav />
-        <main className="pt-[76px]">{children}</main>
+        <main className="pb-[96px] md:pb-[112px]">{children}</main>
         <ChatWidget />
       </body>
     </html>
