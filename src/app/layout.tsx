@@ -1,25 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import ChatWidget from "@/components/ChatWidget";
 import { profile } from "@/data/profile";
 
-const display = Instrument_Serif({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: "variable",
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Instrument_Sans({
+const sans = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const mono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06070A",
+  themeColor: "#0B0B0C",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -47,14 +47,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="min-h-dvh">
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute -top-56 left-1/2 h-[620px] w-[980px] -translate-x-1/2 rounded-full bg-white/[0.055] blur-[140px]" />
-          <div className="absolute bottom-[-15%] right-[-12%] h-[520px] w-[520px] rounded-full bg-white/[0.04] blur-[130px]" />
-          <div className="absolute inset-0 grid-fade" />
+          <div className="absolute left-1/2 top-[-30rem] h-[48rem] w-[82rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(198,244,50,0.06),transparent)]" />
         </div>
 
-        <Nav />
-        <main className="pb-[96px] md:pb-[112px]">{children}</main>
-        <ChatWidget />
+        <MotionConfig reducedMotion="user">
+          <Nav />
+          <main className="pb-[96px] md:pb-[112px]">{children}</main>
+          <ChatWidget />
+        </MotionConfig>
       </body>
     </html>
   );
