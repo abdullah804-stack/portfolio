@@ -8,6 +8,7 @@
   --silver: #c7ced8;
   --chrome: #8b94a1;
   --line: rgba(255, 255, 255, 0.1);
+  --accent: #5b8cff;
 }
 
 html {
@@ -168,6 +169,48 @@ body {
   mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 0%, transparent 78%);
 }
 
+/* Portrait at rest: a slow breathing drift instead of a static frame. */
+.portrait-idle {
+  animation: portrait-idle 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.accent-breathe {
+  animation: accent-breathe 11s ease-in-out infinite;
+}
+
+.group:hover .portrait-idle {
+  animation-play-state: paused;
+}
+
+@keyframes portrait-idle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.4deg);
+  }
+  25% {
+    transform: translate3d(-3px, -8px, 0) rotate(0.05deg);
+  }
+  50% {
+    transform: translate3d(0, 2px, 0) rotate(0.5deg);
+  }
+  75% {
+    transform: translate3d(3px, -5px, 0) rotate(-0.15deg);
+  }
+}
+
+@keyframes accent-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.04);
+  }
+}
+
 /* Typewriter caret. */
 .caret {
   animation: caret-blink 1.05s steps(1) infinite;
@@ -304,6 +347,8 @@ body {
   .caret,
   .caret-fade,
   .drift,
+  .portrait-idle,
+  .accent-breathe,
   .text-shimmer,
   .typing-dot {
     animation: none;

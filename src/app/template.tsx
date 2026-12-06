@@ -29,7 +29,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
           </motion.div>
           <motion.div
             aria-hidden
-            className="pointer-events-none fixed inset-x-0 top-0 z-[59] h-[2px] origin-left bg-gradient-to-r from-transparent via-white/60 to-transparent"
+            className="pointer-events-none fixed inset-x-0 top-0 z-[59] h-[2px] origin-left bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.55)_38%,rgba(91,140,255,0.85)_54%,rgba(255,255,255,0.5)_72%,transparent)]"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}

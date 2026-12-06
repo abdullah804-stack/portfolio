@@ -23,7 +23,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
     >
       <Link
         href={`/projects/${project.slug}`}
-        className="group glass relative flex h-full flex-col overflow-hidden rounded-[26px] p-2.5 transition duration-500 hover:-translate-y-1.5 hover:border-white/25 hover:shadow-[0_50px_90px_-60px_rgba(255,255,255,0.55)]"
+        className="group glass relative flex h-full flex-col overflow-hidden rounded-[26px] p-2.5 transition duration-500 hover:-translate-y-1.5 hover:border-white/25 hover:shadow-[0_50px_90px_-60px_rgba(255,255,255,0.5),0_0_60px_-32px_rgba(91,140,255,0.65)]"
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[19px] bg-graphite">
           <div className="absolute inset-0 transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]">
@@ -97,7 +97,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                 </>
               ) : null}
             </p>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-silver transition duration-300 group-hover:border-white group-hover:bg-white group-hover:text-ink">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-silver transition duration-300 group-hover:border-accent/70 group-hover:bg-white group-hover:text-ink">
               <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-45" />
             </span>
           </div>

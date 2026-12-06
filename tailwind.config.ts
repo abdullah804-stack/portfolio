@@ -13,6 +13,8 @@ const config: Config = {
         chrome: "#8B94A1",
         slate: "#8B94A1",
         line: "rgba(255,255,255,0.10)",
+        // Single cool accent used only as fine detailing across the silver/black system.
+        accent: "#5B8CFF",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],

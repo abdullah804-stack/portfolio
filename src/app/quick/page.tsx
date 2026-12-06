@@ -15,7 +15,7 @@ export default function QuickPage() {
         <h1 className="font-display text-5xl text-pearl md:text-6xl">{profile.name}</h1>
         <p className="mt-2 font-display text-2xl italic text-silver">{profile.title}</p>
         <p className="mt-4 font-mono text-[11px] text-chrome">
-          {profile.location} · {profile.email}
+          {profile.email}
         </p>
         <p className="mt-2 font-mono text-[11px]">
           <a className="text-silver underline decoration-white/25 underline-offset-4" href={profile.linkedin}>

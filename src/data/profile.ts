@@ -4,7 +4,6 @@ export const profile = {
   line: "I build AI products where the model interprets and deterministic code executes.",
   summary:
     "I design, build and ship production AI products end to end: Next.js and React front ends, API layers, PostgreSQL data models, LLM pipelines, authentication and cloud deployment. My focus is systems where the model interprets and deterministic code executes: schema-validated LLM output, multi-agent workflows, RAG, voice and vision pipelines, and automated evaluation.",
-  location: "Multan, Pakistan",
   available: true,
   email: "abdullahqureshi9011@gmail.com",
   linkedin: "https://www.linkedin.com/in/muhammad-abdullah-11ma11",
@@ -93,7 +92,7 @@ export const profile = {
   ],
   education: {
     degree: "BS Computer Science",
-    school: "NFC Institute of Engineering & Technology (NFCIET), Multan",
+    school: "NFC Institute of Engineering & Technology (NFCIET)",
     years: "2022 – 2026",
   },
 };

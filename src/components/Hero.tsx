@@ -31,7 +31,6 @@ export default function Hero() {
               Open to work
             </span>
           )}
-          <span className="font-mono text-[11px] text-chrome">{profile.location}</span>
         </motion.div>
 
         <motion.p

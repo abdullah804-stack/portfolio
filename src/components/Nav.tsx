@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { profile } from "@/data/profile";
-import { MailIcon } from "./icons";
 
 const links = [
-  { href: "/", label: "Home", short: "Home" },
-  { href: "/projects", label: "Work", short: "Work" },
-  { href: "/about", label: "About", short: "About" },
-  { href: "/chat", label: "AI chat", short: "Chat" },
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/chat", label: "AI chat" },
 ];
 
 export default function Nav() {
@@ -27,63 +25,38 @@ export default function Nav() {
         initial={{ y: 96, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.35, type: "spring", stiffness: 210, damping: 24 }}
-        className="glass-silver relative mx-auto flex w-full max-w-[760px] items-center gap-1.5 rounded-[26px] p-2 sm:gap-2.5 sm:p-2.5"
+        className="glass-silver relative mx-auto w-full max-w-[430px] rounded-[22px] p-1.5 sm:max-w-[500px] sm:p-2"
       >
         <motion.span
           aria-hidden
           style={{ scaleX: progress }}
-          className="absolute inset-x-8 top-0 h-px origin-left bg-gradient-to-r from-transparent via-ink/45 to-transparent"
+          className="absolute inset-x-8 top-0 h-px origin-left bg-gradient-to-r from-transparent via-accent/70 to-transparent"
         />
 
-        <Link
-          href="/"
-          aria-label={`${profile.name}, home`}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[15px] bg-ink font-display text-base italic text-pearl transition duration-300 hover:bg-[#141821] sm:h-11 sm:w-11 sm:text-lg"
-        >
-          MA
-        </Link>
-
-        <nav aria-label="Main" className="flex flex-1 items-center justify-center gap-0.5 sm:gap-1">
-          {links.map(({ href, label, short }) => {
+        <nav aria-label="Main" className="flex items-center justify-between gap-1">
+          {links.map(({ href, label }) => {
             const active = isActive(href);
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`relative rounded-[17px] px-2.5 py-2.5 text-[13px] font-medium transition-colors sm:px-5 sm:text-sm ${
+                className={`relative flex-1 rounded-[16px] px-2 py-2.5 text-center text-[12.5px] font-medium transition-colors sm:text-[13px] ${
                   active ? "text-pearl" : "text-ink/60 hover:text-ink"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="dock-pill"
-                    className="absolute inset-0 rounded-[17px] bg-ink shadow-[0_12px_26px_-16px_rgba(0,0,0,0.95)]"
+                    className="absolute inset-0 rounded-[16px] bg-ink shadow-[0_12px_26px_-16px_rgba(0,0,0,0.95),inset_0_-1px_0_rgba(91,140,255,0.6)]"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
-                <span className="relative z-10 whitespace-nowrap">
-                  <span className="sm:hidden">{short}</span>
-                  <span className="hidden sm:inline">{label}</span>
-                </span>
+                <span className="relative z-10 whitespace-nowrap">{label}</span>
               </Link>
             );
           })}
         </nav>
-
-        <a
-          href={`mailto:${profile.email}`}
-          className="hidden shrink-0 items-center gap-2 rounded-[17px] bg-ink px-5 py-2.5 text-sm font-medium text-pearl transition duration-300 hover:bg-[#141821] sm:inline-flex"
-        >
-          Let&apos;s talk
-        </a>
-        <a
-          href={`mailto:${profile.email}`}
-          aria-label="Email Abdullah"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[15px] bg-ink text-pearl sm:hidden"
-        >
-          <MailIcon className="h-4 w-4" />
-        </a>
       </motion.div>
     </header>
   );

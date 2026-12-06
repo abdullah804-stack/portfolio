@@ -88,7 +88,7 @@ export default function AboutPage() {
           <SectionLabel index="05">Contact</SectionLabel>
         </div>
         <p className="mt-5 max-w-xl text-silver/65">
-          Based in {profile.location}. Open to full stack AI and LLM engineering roles.
+          Open to full stack AI and LLM engineering roles.
         </p>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {links.map(({ label, value, href, Icon }) => (
