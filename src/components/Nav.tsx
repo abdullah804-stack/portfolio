@@ -26,6 +26,8 @@ export default function Nav() {
   const root = useRef<HTMLDivElement>(null);
   const hub = useRef<HTMLButtonElement>(null);
   const intent = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hovering = useRef(false);
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
@@ -68,7 +70,9 @@ export default function Nav() {
       return;
     }
     const show = setTimeout(() => setOpen(true), 900);
-    const hide = setTimeout(() => setOpen(false), 3300);
+    const hide = setTimeout(() => {
+      if (!hovering.current) setOpen(false);
+    }, 3300);
     return () => {
       clearTimeout(show);
       clearTimeout(hide);
@@ -85,15 +89,39 @@ export default function Nav() {
       intent.current = null;
     }
   };
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  /** Grace period so the pointer can cross the gap between hub and links. */
+  const closeSoon = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpen(false), 320);
+  };
+
+  useEffect(
+    () => () => {
+      cancelClose();
+      if (intent.current) clearTimeout(intent.current);
+    },
+    [],
+  );
 
   return (
     <header className="no-print fixed inset-x-0 bottom-0 z-50 flex justify-center pb-[max(env(safe-area-inset-bottom),20px)]">
       <div
         ref={root}
         className="relative h-16 w-16 md:h-[72px] md:w-[72px]"
+        onPointerEnter={() => {
+          hovering.current = true;
+          cancelClose();
+        }}
         onPointerLeave={() => {
+          hovering.current = false;
           cancelSoon();
-          setOpen(false);
+          closeSoon();
         }}
       >
         <button
@@ -108,6 +136,7 @@ export default function Nav() {
           onFocus={openSoon}
           onClick={() => {
             cancelSoon();
+            cancelClose();
             setOpen((v) => !v);
           }}
           className="glass neon-hover relative flex h-full w-full items-center justify-center rounded-full text-white"
@@ -144,7 +173,12 @@ export default function Nav() {
           )}
         </button>
 
-        <nav id="nav-fan" aria-label="Main" className="absolute left-1/2 top-1/2">
+        <nav
+          id="nav-fan"
+          aria-label="Main"
+          className="absolute left-1/2 top-1/2"
+          onPointerEnter={cancelClose}
+        >
           {links.map(({ href, label, Icon }, i) => {
             const active = isActiveHref(pathname, href);
             const rad = (ANGLES[i] * Math.PI) / 180;

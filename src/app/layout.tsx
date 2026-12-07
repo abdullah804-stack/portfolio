@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
-import ChatWidget from "@/components/ChatWidget";
+
 import { profile } from "@/data/profile";
 
 const display = Sora({
@@ -49,10 +49,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="absolute left-1/2 top-[-26rem] h-[42rem] w-[74rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(45,156,255,0.08),transparent)]" />
           <div className="absolute inset-0 grid-fade" />
         </div>
-
         <Nav />
         <main className="pb-[120px] md:pb-[132px]">{children}</main>
-        <ChatWidget />
       </body>
     </html>
   );

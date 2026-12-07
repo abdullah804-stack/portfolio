@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
-  animate,
   motion,
   useAnimationFrame,
   useMotionValue,
@@ -16,19 +15,10 @@ import { profile } from "@/data/profile";
 /** One full turn of the card, including the dwell on the front. */
 const CYCLE = 16000;
 
-const CODES: Record<string, string> = {
-  Languages: "LNG",
-  "Full stack": "WEB",
-  "Generative AI": "GAI",
-  "Machine learning": "ML",
-  "AI engineering": "AIE",
-  "Data and cloud": "CLD",
-};
-
 const TAGS = [
   { label: "Next.js", className: "left-[-12%] top-[16%]", delay: 0.95 },
   { label: "LLM pipelines", className: "right-[-14%] top-[42%]", delay: 1.1 },
-  { label: "PostgreSQL", className: "left-[-8%] bottom-[13%]", delay: 1.25 },
+  { label: "PostgreSQL", className: "left-[-8%] bottom-[22%]", delay: 1.25 },
 ];
 
 const SPARKLES = [
@@ -70,39 +60,12 @@ function phaseFor(angle: number) {
   return best;
 }
 
-function Count({ to, active }: { to: number; active: boolean }) {
-  const reduce = useReducedMotion();
-  const [value, setValue] = useState(to);
-
-  useEffect(() => {
-    if (!active) {
-      setValue(to);
-      return;
-    }
-    if (reduce) {
-      setValue(to);
-      return;
-    }
-    setValue(0);
-    const controls = animate(0, to, {
-      duration: 0.9,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setValue(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [active, reduce, to]);
-
-  return <>{value}</>;
-}
-
 export default function Portrait() {
   const reduce = useReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
-  const card = useRef<HTMLDivElement>(null);
 
   const [inView, setInView] = useState(true);
   const [entered, setEntered] = useState(false);
-  const [intro, setIntro] = useState(false);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
 
@@ -115,7 +78,6 @@ export default function Portrait() {
 
   const skills = profile.skills;
   const total = skills.reduce((n, g) => n + g.items.length, 0);
-  const max = Math.max(...skills.map((g) => g.items.length));
 
   useEffect(() => {
     const el = wrap.current;
@@ -130,7 +92,7 @@ export default function Portrait() {
   useAnimationFrame((_, delta) => {
     if (reduce || !entered) return;
     const dt = Math.min(delta, 64);
-    const stopped = intro || hovered || paused || !inView;
+    const stopped = hovered || paused || !inView;
 
     if (stopped) {
       const target = Math.round(angle.current / 360) * 360;
@@ -147,17 +109,6 @@ export default function Portrait() {
     rotateY.set(angle.current);
   });
 
-  const open = () => setIntro(true);
-  const close = () => setIntro(false);
-
-  function onKeyDown(event: React.KeyboardEvent) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      setIntro((v) => !v);
-    }
-    if (event.key === "Escape") setIntro(false);
-  }
-
   return (
     <div
       ref={wrap}
@@ -165,16 +116,10 @@ export default function Portrait() {
         paused ? "paused" : ""
       }`}
       onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") {
-          setHovered(true);
-          open();
-        }
+        if (event.pointerType === "mouse") setHovered(true);
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType === "mouse") {
-          setHovered(false);
-          close();
-        }
+        if (event.pointerType === "mouse") setHovered(false);
       }}
     >
       {/* Ambient glow */}
@@ -222,25 +167,13 @@ export default function Portrait() {
           className="relative"
         >
           <motion.div
-            ref={card}
-            role="button"
-            tabIndex={0}
-            aria-pressed={intro}
-            aria-label="Muhammad Abdullah, Full Stack AI Developer. Press to see the skills I use."
-            onKeyDown={onKeyDown}
-            onClick={(event) => {
-              if (event.detail === 0) return; // keyboard already handled above
-              setIntro((v) => !v);
-            }}
             className={`relative aspect-[4/5] w-full [transform-style:preserve-3d] ${
               reduce ? "card-sway" : ""
             }`}
             style={reduce ? undefined : { rotateY }}
           >
             {/* Front */}
-            <div
-              className="absolute inset-0 overflow-hidden rounded-[26px] border border-white/22 bg-[radial-gradient(120%_85%_at_50%_100%,rgba(45,156,255,0.3),rgba(5,6,8,0.98)_64%)] shadow-glass [backface-visibility:hidden]"
-            >
+            <div className="absolute inset-0 overflow-hidden rounded-[26px] border border-white/22 bg-[radial-gradient(120%_85%_at_50%_100%,rgba(45,156,255,0.3),rgba(5,6,8,0.98)_64%)] shadow-glass [backface-visibility:hidden]">
               <div className="absolute inset-0">
                 <Image
                   src="/me.png"
@@ -257,13 +190,12 @@ export default function Portrait() {
                 style={{ x: glareX }}
                 className="pointer-events-none absolute inset-y-[-25%] left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent blur-md"
               />
-              <div aria-hidden className="flash-once pointer-events-none absolute inset-y-[-20%] left-0 w-1/2 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
-
               <div
-                className={`absolute inset-x-3 bottom-3 rounded-2xl border border-white/20 bg-ink/70 px-4 py-3 backdrop-blur-md transition-opacity duration-300 ${
-                  intro ? "opacity-0" : "opacity-100"
-                }`}
-              >
+                aria-hidden
+                className="flash-once pointer-events-none absolute inset-y-[-20%] left-0 w-1/2 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+              />
+
+              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/20 bg-ink/70 px-4 py-3 backdrop-blur-md">
                 <p className="font-display text-sm font-semibold leading-tight text-white">
                   Muhammad Abdullah
                 </p>
@@ -278,7 +210,10 @@ export default function Portrait() {
               className="glass absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-[26px] [backface-visibility:hidden]"
               style={{ transform: "rotateY(180deg)" }}
             >
-              <div aria-hidden className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:28px_28px]" />
+              <div
+                aria-hidden
+                className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:28px_28px]"
+              />
               <span aria-hidden className="absolute left-4 top-4 h-6 w-6 rounded-tl-lg border-l border-t border-neon/70" />
               <span aria-hidden className="absolute right-4 top-4 h-6 w-6 rounded-tr-lg border-r border-t border-neon/70" />
               <span aria-hidden className="absolute bottom-4 left-4 h-6 w-6 rounded-bl-lg border-b border-l border-neon/70" />
@@ -292,76 +227,13 @@ export default function Portrait() {
         </motion.div>
       </div>
 
-      {/* Player intro panel: always in the DOM so screen readers can read it. */}
-      <motion.div
-        initial={false}
-        animate={intro ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-        transition={{ duration: reduce ? 0.3 : 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="glass glass-dark pointer-events-none absolute inset-x-2 bottom-2 z-20 flex h-[76%] flex-col justify-between rounded-[18px] p-3.5"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <p className="truncate font-mono text-[12px] uppercase tracking-[0.12em] text-neon-soft">
-              Full Stack AI Developer
-            </p>
-            <p className="mt-0.5 truncate font-mono text-[12px] text-silver">@{profile.githubUser}</p>
-          </div>
-          <div className="shrink-0 pl-2 text-right">
-            <p className="nums font-display text-2xl font-bold leading-none text-white">
-              <Count to={total} active={intro} />
-            </p>
-            <p className="mt-0.5 font-mono text-[12px] uppercase tracking-[0.14em] text-chrome">
-              tools I use
-            </p>
-          </div>
-        </div>
-
-        <ul className="mt-2 space-y-1">
-          {skills.map((group) => {
-            const share = (group.items.length / max) * 100;
-            return (
-              <li key={group.group} className="flex items-center gap-2">
-                <span className="w-7 shrink-0 font-mono text-[12px] text-silver">
-                  {CODES[group.group] ?? group.group.slice(0, 3).toUpperCase()}
-                </span>
-                <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/12">
-                  <motion.span
-                    initial={false}
-                    animate={{ width: intro ? `${share}%` : "0%" }}
-                    transition={{ duration: reduce ? 0.2 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className="block h-full rounded-full bg-gradient-to-r from-neon to-neon-soft"
-                  />
-                </span>
-                <span className="nums w-5 shrink-0 text-right font-mono text-[12px] text-white">
-                  <Count to={group.items.length} active={intro} />
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-
-        <ul className="mt-2 flex flex-wrap gap-1.5">
-          {["Next.js", "RAG", "PostgreSQL", "Vercel"].map((chip) => (
-            <li
-              key={chip}
-              className="rounded-full border border-white/18 bg-white/[0.07] px-2 py-0.5 font-mono text-[12px] text-silver"
-            >
-              {chip}
-            </li>
-          ))}
-        </ul>
-      </motion.div>
-
       {/* Pause control (WCAG 2.2.2) */}
       <button
         type="button"
-        onClick={(event) => {
-          event.stopPropagation();
-          setPaused((v) => !v);
-        }}
+        onClick={() => setPaused((v) => !v)}
         aria-pressed={paused}
         aria-label={paused ? "Resume card animation" : "Pause card animation"}
-        className="glass absolute -bottom-3 right-1 z-30 flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:border-neon/60 hover:text-neon-soft"
+        className="glass absolute -top-2 right-2 z-30 flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:border-neon/60 hover:text-neon-soft"
       >
         {paused ? <PlayIcon /> : <PauseIcon />}
       </button>
@@ -378,6 +250,29 @@ export default function Portrait() {
           {tag.label}
         </motion.span>
       ))}
+
+      {/* Skills sit below the photo, never on top of it. */}
+      <div className="glass-soft relative z-10 mt-6 rounded-[18px] px-4 py-3.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="truncate font-mono text-[11px] uppercase tracking-[0.1em] text-neon-soft">
+            Full Stack AI Developer
+          </p>
+          <p className="shrink-0 font-mono text-[12px] text-silver">
+            <span className="nums text-white">{total}</span> tools
+          </p>
+        </div>
+        <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
+          {skills.map((group) => (
+            <li
+              key={group.group}
+              className="flex items-baseline justify-between gap-2 font-mono text-[12px] text-silver"
+            >
+              <span className="truncate">{group.group}</span>
+              <span className="nums shrink-0 text-white">{group.items.length}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
