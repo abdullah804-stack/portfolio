@@ -12,7 +12,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-shell px-5 pb-24 pt-10 md:px-8 md:pt-14">
-      <header className="grid items-center gap-8 lg:grid-cols-[1fr_440px] lg:gap-10">
+      <header className="grid items-center gap-8 lg:grid-cols-[1fr_560px] lg:gap-10">
         <div>
           <RevealLabel className="flex items-center gap-2">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-neon" />

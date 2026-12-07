@@ -293,7 +293,7 @@ export default function ChatPanel({
   );
 
   return (
-    <div className={page ? "flex min-h-dvh flex-col" : `flex min-h-0 flex-col ${className}`}>
+    <div className={page ? "flex h-full min-h-0 flex-col" : `flex min-h-0 flex-col ${className}`}>
       {/* Slim bar once the conversation starts */}
       <AnimatePresence>
         {page && started && (
@@ -302,7 +302,7 @@ export default function ChatPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease }}
-            className="sticky top-0 z-30 border-b border-white/10 bg-ink/70 backdrop-blur-xl"
+            className="z-30 shrink-0 border-b border-white/10 bg-ink/70 backdrop-blur-xl"
           >
             <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-5 py-3">
               <MeAvatar size={34} />
@@ -328,11 +328,11 @@ export default function ChatPanel({
         )}
       </AnimatePresence>
 
-      <div className={page ? "flex-1" : "min-h-0 flex-1 overflow-y-auto"}>
+      <div className="min-h-0 flex-1 overflow-y-auto">
         <div
           className={
             page
-              ? "mx-auto w-full max-w-3xl px-5 pb-[210px] pt-4"
+              ? "mx-auto w-full max-w-3xl px-5 pb-10 pt-4"
               : "space-y-5 px-4 py-5 sm:px-5 sm:py-6"
           }
           aria-live="polite"
@@ -341,25 +341,27 @@ export default function ChatPanel({
             <div
               className={
                 page
-                  ? "flex min-h-[calc(100dvh-20rem)] flex-col items-center justify-center text-center"
+                  ? "flex min-h-[calc(100dvh-15rem)] flex-col items-center justify-center text-center"
                   : "flex flex-col items-start"
               }
             >
-              <motion.div
-                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, ease }}
-                className="relative"
-              >
-                <span aria-hidden className="absolute -inset-3 rounded-full bg-neon/20 blur-2xl" />
-                <span
-                  aria-hidden
-                  className="ping-soft absolute inset-0 rounded-full border border-neon/60"
-                />
-                <MeAvatar size={page ? 84 : 64} className="relative" />
-              </motion.div>
+              {!page && (
+                <motion.div
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6, ease }}
+                  className="relative"
+                >
+                  <span aria-hidden className="absolute -inset-3 rounded-full bg-neon/20 blur-2xl" />
+                  <span
+                    aria-hidden
+                    className="ping-soft absolute inset-0 rounded-full border border-neon/60"
+                  />
+                  <MeAvatar size={64} className="relative" />
+                </motion.div>
+              )}
 
-              <div className="mt-6">
+              <div className={page ? "" : "mt-6"}>
                 <AskAnything reduce={reduce} />
               </div>
 
@@ -501,10 +503,8 @@ export default function ChatPanel({
       </div>
 
       {page ? (
-        <div className="pointer-events-none fixed inset-x-0 bottom-[104px] z-40">
-          <div className="pointer-events-auto bg-gradient-to-t from-ink via-ink to-transparent pb-3 pt-12">
-            {form}
-          </div>
+        <div className="shrink-0 border-t border-white/10 bg-ink/70 pb-[104px] backdrop-blur-xl">
+          <div className="pt-3">{form}</div>
         </div>
       ) : (
         form
