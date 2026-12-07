@@ -19,8 +19,8 @@ const out = await page.evaluate(async (uri) => {
 
   const W = img.naturalWidth;
   const H = img.naturalHeight;
-  const side = Math.round(W * 0.65);
-  const top = Math.round(H * 0.008);
+  const side = Math.round(W * 0.5);
+  const top = Math.round(H * 0.015);
 
   const canvas = document.createElement("canvas");
   canvas.width = 512;
