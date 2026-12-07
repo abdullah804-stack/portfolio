@@ -5,18 +5,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0B0B0C",
-        coal: "#101012",
-        graphite: "#131315",
-        raised: "#1A1A1D",
-        pearl: "#F4F1EA",
-        silver: "#CFCBC3",
-        chrome: "#A3A09A",
-        slate: "#A3A09A",
-        line: "rgba(255,255,255,0.08)",
-        // The single accent: acid lime, used only as fine detail.
-        accent: "#C6F432",
-        "accent-ink": "#0B0B0C",
+        ink: "#050608",
+        coal: "#0A0C11",
+        graphite: "#101319",
+        raised: "#161A22",
+        pearl: "#FFFFFF",
+        silver: "#B4BAC4",
+        chrome: "#8E939C",
+        slate: "#8E939C",
+        line: "rgba(255,255,255,0.14)",
+        // Neon blue is the third colour: interactions, glow and motion only.
+        neon: "#2D9CFF",
+        "neon-soft": "#7CC8FF",
+        accent: "#2D9CFF",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
@@ -29,11 +30,14 @@ const config: Config = {
       borderRadius: {
         card: "20px",
         media: "14px",
-        frame: "28px",
       },
       boxShadow: {
-        card: "0 24px 60px -30px rgba(0,0,0,0.8)",
-        accent: "0 0 60px -30px rgba(198,244,50,0.35)",
+        glass:
+          "inset 0 1px 0 rgba(255,255,255,0.35), 0 30px 70px -45px rgba(0,0,0,0.95)",
+        neon: "0 0 40px -12px rgba(45,156,255,0.6)",
+      },
+      transitionTimingFunction: {
+        smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

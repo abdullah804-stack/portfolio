@@ -24,7 +24,7 @@ function Counter({ to }: { to: number }) {
   }, [inView, reduce, to]);
 
   return (
-    <span ref={ref} className="stats-nums font-display text-4xl font-semibold leading-none text-pearl md:text-5xl">
+    <span ref={ref} className="nums font-display text-4xl font-semibold leading-none text-white md:text-5xl">
       {value}
     </span>
   );
@@ -34,11 +34,11 @@ export default function AboutStats({ items }: { items: { label: string; value: n
   return (
     <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
       {items.map((item) => (
-        <div key={item.label} className="card rounded-card px-4 py-5">
+        <div key={item.label} className="glass neon-hover rounded-[20px] px-4 py-5">
           <dt className="sr-only">{item.label}</dt>
           <dd>
             <Counter to={item.value} />
-            <span className="label mt-2.5 block leading-relaxed">{item.label}</span>
+            <span className="label mt-2 block leading-relaxed">{item.label}</span>
           </dd>
         </div>
       ))}

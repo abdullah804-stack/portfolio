@@ -25,7 +25,7 @@ export default function ProjectCarousel({
   return (
     <div className="w-full">
       <div
-        className="relative aspect-[4/3] w-full overflow-hidden rounded-card border border-line bg-graphite sm:aspect-square sm:max-h-[80vh]"
+        className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] border border-white/14 bg-graphite sm:aspect-square sm:max-h-[80vh]"
         onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX === null) return;
@@ -54,7 +54,7 @@ export default function ProjectCarousel({
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous screen"
-              className="glass absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-pearl transition-colors duration-200 hover:border-white/30"
+              className="glass absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white transition-colors hover:border-neon/60 hover:text-neon-soft"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
                 <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -64,13 +64,13 @@ export default function ProjectCarousel({
               type="button"
               onClick={() => go(1)}
               aria-label="Next screen"
-              className="glass absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-pearl transition-colors duration-200 hover:border-white/30"
+              className="glass absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white transition-colors hover:border-neon/60 hover:text-neon-soft"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
                 <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <span className="glass stats-nums absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 font-mono text-[12px] text-silver">
+            <span className="glass absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 font-mono text-[12px] text-silver">
               {String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
           </>
@@ -86,8 +86,8 @@ export default function ProjectCarousel({
               onClick={() => setIndex(i)}
               aria-label={`Go to screen ${i + 1}`}
               aria-current={i === index}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === index ? "w-7 bg-accent" : "w-1.5 bg-white/25 hover:bg-white/50"
+              className={`h-1.5 rounded-full transition-all ${
+                i === index ? "w-7 bg-neon" : "w-1.5 bg-white/25 hover:bg-neon-soft"
               }`}
             />
           ))}

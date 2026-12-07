@@ -46,14 +46,13 @@ export default function StatusBadge({
     return <span className={shell}>{kind === "mobile" ? "Mobile app" : "Coming online"}</span>;
   }
 
-  const dot =
-    state === "live" ? "bg-accent" : state === "down" ? "bg-amber-400" : "bg-white/30";
+  const dot = state === "live" ? "bg-neon" : state === "down" ? "bg-amber-400" : "bg-white/30";
   const label = state === "live" ? "Live" : state === "down" ? "Offline" : "Checking";
 
   return (
     <span className={shell} aria-live="polite">
       <span className="relative flex h-1.5 w-1.5">
-        {state === "live" && <span className="ping-soft absolute inset-0 rounded-full bg-accent" />}
+        {state === "live" && <span className="ping-soft absolute inset-0 rounded-full bg-neon" />}
         <span className={`relative h-1.5 w-1.5 rounded-full ${dot}`} />
       </span>
       {label}
