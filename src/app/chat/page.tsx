@@ -18,20 +18,20 @@ export default function ChatPage() {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-10 bottom-0 h-40 rounded-[100%] bg-[radial-gradient(closest-side,rgba(45,156,255,0.28),transparent)] blur-2xl"
+            className="pointer-events-none absolute inset-x-10 bottom-0 h-52 rounded-[100%] bg-[radial-gradient(closest-side,rgba(45,156,255,0.3),transparent)] blur-2xl"
           />
-          <div className="absolute inset-x-0 bottom-[96px] top-0">
+          <div className="absolute inset-0">
             <Image
               src="/me.png"
               alt="Muhammad Abdullah"
               fill
               priority
-              sizes="(min-width: 1280px) 640px, 42vw"
-              className="object-contain object-bottom"
+              sizes="(min-width: 1280px) 700px, 42vw"
+              className="object-cover object-top"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink via-ink/60 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink via-ink/75 to-transparent"
             />
           </div>
           <div
