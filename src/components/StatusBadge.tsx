@@ -40,20 +40,19 @@ export default function StatusBadge({
   }, [slug, hasLive]);
 
   const shell =
-    "inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 font-mono text-[10px] text-silver backdrop-blur-xl";
+    "glass inline-flex items-center gap-2 rounded-full px-2.5 py-1 font-mono text-[12px] text-silver";
 
   if (!hasLive) {
     return <span className={shell}>{kind === "mobile" ? "Mobile app" : "Coming online"}</span>;
   }
 
-  const dot =
-    state === "live" ? "bg-emerald-400" : state === "down" ? "bg-amber-400" : "bg-white/30";
+  const dot = state === "live" ? "bg-neon" : state === "down" ? "bg-amber-400" : "bg-white/30";
   const label = state === "live" ? "Live" : state === "down" ? "Offline" : "Checking";
 
   return (
     <span className={shell} aria-live="polite">
       <span className="relative flex h-1.5 w-1.5">
-        {state === "live" && <span className="ping-soft absolute inset-0 rounded-full bg-emerald-400" />}
+        {state === "live" && <span className="ping-soft absolute inset-0 rounded-full bg-neon" />}
         <span className={`relative h-1.5 w-1.5 rounded-full ${dot}`} />
       </span>
       {label}

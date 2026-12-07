@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ProjectCard from "@/components/ProjectCard";
+import ProjectFan from "@/components/ProjectFan";
+import { RevealHeading, RevealLabel, RevealText } from "@/components/Reveal";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = { title: "Projects" };
@@ -9,44 +11,53 @@ export default function ProjectsPage() {
   const mobile = projects.filter((p) => p.kind === "mobile");
 
   return (
-    <div className="mx-auto max-w-shell px-5 pb-28 pt-14 md:px-8 md:pt-20">
-      <header className="relative max-w-3xl">
-        <div
-          aria-hidden
-          className="absolute -left-5 top-2 hidden h-24 w-px bg-gradient-to-b from-accent/70 via-white/20 to-transparent md:block"
-        />
-        <p className="flex items-center gap-2 font-mono text-[11px] text-chrome">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-          index — {String(projects.length).padStart(2, "0")} products
-        </p>
-        <h1 className="mt-4 font-display text-5xl leading-[0.95] text-pearl md:text-7xl">
-          Selected work
-        </h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-silver/70">
-          Products I designed, built and shipped, from the data model to the deployed interface.
-        </p>
-        <ul className="mt-8 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-chrome">
-          <li className="chip">{web.length} web products</li>
-          <li className="chip">{mobile.length} mobile apps</li>
-          <li className="chip">Built end to end</li>
-        </ul>
+    <div className="mx-auto max-w-shell px-5 pb-24 pt-10 md:px-8 md:pt-14">
+      <header className="grid items-center gap-8 lg:grid-cols-[1fr_440px] lg:gap-10">
+        <div>
+          <RevealLabel className="flex items-center gap-2">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-neon" />
+            index — {String(projects.length).padStart(2, "0")} products
+          </RevealLabel>
+          <RevealHeading
+            as="h1"
+            text="Selected work"
+            className="mt-3 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white"
+          />
+          <RevealText
+            as="p"
+            delay={0.1}
+            className="mt-4 max-w-xl text-[17px] leading-[1.65] text-silver"
+          >
+            Products I designed, built and shipped, from the data model to the deployed interface.
+          </RevealText>
+          <RevealText delay={0.18} className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="chip">{web.length} web products</span>
+            <span className="chip">{mobile.length} mobile apps</span>
+            <span className="chip">Built end to end</span>
+          </RevealText>
+        </div>
+
+        <div className="lg:pl-4">
+          <ProjectFan />
+        </div>
       </header>
 
       {web.length > 0 && (
-        <section className="mt-16 md:mt-20" aria-labelledby="web-heading">
-          <div className="mb-7 flex items-end justify-between gap-4 border-b border-white/[0.07] pb-4">
+        <section className="mt-14 md:mt-20" aria-labelledby="web-heading">
+          <div className="mb-6 flex items-end justify-between gap-4 border-b border-white/10 pb-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent/85">01 — Web</p>
-              <h2 id="web-heading" className="mt-2 font-display text-2xl text-pearl md:text-3xl">
-                End-to-end products
-              </h2>
-              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-silver/55">
+              <RevealLabel className="text-neon-soft">01 — Web</RevealLabel>
+              <RevealHeading
+                as="h2"
+                text="End-to-end products"
+                delay={0.05}
+                className="mt-2 font-display text-[clamp(1.6rem,3vw,2.25rem)] font-semibold tracking-[-0.02em] text-white"
+              />
+              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-silver">
                 Full-stack builds with live data, authentication and deployed interfaces.
               </p>
             </div>
-            <span className="shrink-0 font-mono text-[11px] text-chrome">
-              {String(web.length).padStart(2, "0")}
-            </span>
+            <span className="nums label shrink-0">{String(web.length).padStart(2, "0")}</span>
           </div>
           <div className="grid items-stretch gap-5 md:grid-cols-2 md:gap-6">
             {web.map((p, i) => (
@@ -57,20 +68,21 @@ export default function ProjectsPage() {
       )}
 
       {mobile.length > 0 && (
-        <section className="mt-16 md:mt-24" aria-labelledby="mobile-heading">
-          <div className="mb-7 flex items-end justify-between gap-4 border-b border-white/[0.07] pb-4">
+        <section className="mt-14 md:mt-20" aria-labelledby="mobile-heading">
+          <div className="mb-6 flex items-end justify-between gap-4 border-b border-white/10 pb-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent/85">02 — Mobile</p>
-              <h2 id="mobile-heading" className="mt-2 font-display text-2xl text-pearl md:text-3xl">
-                Mobile apps
-              </h2>
-              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-silver/55">
+              <RevealLabel className="text-neon-soft">02 — Mobile</RevealLabel>
+              <RevealHeading
+                as="h2"
+                text="Mobile apps"
+                delay={0.05}
+                className="mt-2 font-display text-[clamp(1.6rem,3vw,2.25rem)] font-semibold tracking-[-0.02em] text-white"
+              />
+              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-silver">
                 Native-feeling apps for Android and iOS, from onboarding to the last screen.
               </p>
             </div>
-            <span className="shrink-0 font-mono text-[11px] text-chrome">
-              {String(mobile.length).padStart(2, "0")}
-            </span>
+            <span className="nums label shrink-0">{String(mobile.length).padStart(2, "0")}</span>
           </div>
           <div className="grid items-stretch gap-5 md:grid-cols-2 md:gap-6">
             {mobile.map((p, i) => (

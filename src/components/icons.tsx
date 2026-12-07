@@ -110,6 +110,33 @@ export const StopIcon = ({ className }: P) => (
   </svg>
 );
 
+export const ChatIcon = ({ className }: P) => (
+  <svg {...base} className={className}>
+    <path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 17 15H9l-4.5 4z" />
+    <path d="M8.5 8.5h7M8.5 11.5h4" />
+  </svg>
+);
+
+export const BriefcaseIcon = ({ className }: P) => (
+  <svg {...base} className={className}>
+    <rect x="3" y="7.5" width="18" height="12" rx="2.5" />
+    <path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18" />
+  </svg>
+);
+
+export const PauseIcon = ({ className }: P) => (
+  <svg {...base} width={16} height={16} className={className}>
+    <rect x="8" y="5.5" width="2.6" height="13" rx="1.2" fill="currentColor" stroke="none" />
+    <rect x="13.4" y="5.5" width="2.6" height="13" rx="1.2" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const PlayIcon = ({ className }: P) => (
+  <svg {...base} width={16} height={16} className={className}>
+    <path d="M8 5.5 18 12 8 18.5z" fill="currentColor" stroke="none" />
+  </svg>
+);
+
 export const MailIcon = ({ className }: P) => (
   <svg {...base} width={20} height={20} className={className}>
     <rect x="3.5" y="5.5" width="17" height="13" rx="2" />

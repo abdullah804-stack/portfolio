@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { CheckIcon, CopyIcon, RefreshIcon, SendIcon, StopIcon } from "./icons";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { CheckIcon, CopyIcon, DownloadIcon, RefreshIcon, SendIcon, StopIcon } from "./icons";
+import MeAvatar from "./MeAvatar";
 import { profile } from "@/data/profile";
 
 type Msg = { id: string; role: "user" | "assistant"; content: string };
@@ -28,7 +28,7 @@ function Dots() {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="typing-dot h-1.5 w-1.5 rounded-full bg-silver/80"
+          className="typing-dot h-1.5 w-1.5 rounded-full bg-neon"
           style={{ animationDelay: `${i * 0.16}s` }}
         />
       ))}
@@ -42,14 +42,14 @@ function Inline({ text }: { text: string }) {
       {text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
         if (part.startsWith("**") && part.endsWith("**")) {
           return (
-            <strong key={i} className="font-medium text-pearl">
+            <strong key={i} className="font-medium text-white">
               {part.slice(2, -2)}
             </strong>
           );
         }
         if (part.startsWith("`") && part.endsWith("`")) {
           return (
-            <code key={i} className="rounded bg-black/40 px-1.5 py-0.5 font-mono text-[13px] text-silver">
+            <code key={i} className="rounded bg-black/40 px-1.5 py-0.5 font-mono text-[13px] text-neon-soft">
               {part.slice(1, -1)}
             </code>
           );
@@ -73,7 +73,7 @@ function Rich({ text }: { text: string }) {
       <ul key={`ul-${key}`} className="my-2 space-y-1.5">
         {items.map((item, i) => (
           <li key={i} className="flex gap-2">
-            <span aria-hidden className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-accent/70" />
+            <span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-neon" />
             <span>
               <Inline text={item} />
             </span>
@@ -103,14 +103,48 @@ function Rich({ text }: { text: string }) {
   return <div className="text-[15px] leading-relaxed">{nodes}</div>;
 }
 
-export default function ChatPanel({ className = "" }: { className?: string }) {
+/** Word-by-word headline with a neon light passing over it. */
+function AskAnything({ reduce }: { reduce: boolean }) {
+  const words = "Ask me anything".split(" ");
+  return (
+    <h1 className="relative inline-block font-display text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
+      <span className="sr-only">Ask me anything</span>
+      <span aria-hidden className="relative z-10">
+        {words.map((word, i) => (
+          <span key={word} className="inline-block overflow-hidden align-bottom">
+            <motion.span
+              initial={reduce ? { opacity: 0 } : { y: "110%", opacity: 0 }}
+              animate={{ opacity: 1, y: "0%" }}
+              transition={{ duration: reduce ? 0.5 : 0.7, delay: 0.15 + i * 0.07, ease }}
+              className="inline-block"
+            >
+              {word}
+              {i < words.length - 1 ? "\u00A0" : ""}
+            </motion.span>
+          </span>
+        ))}
+      </span>
+      <span aria-hidden className="name-sheen pointer-events-none absolute inset-0 z-20 block select-none">
+        Ask me anything
+      </span>
+    </h1>
+  );
+}
+
+export default function ChatPanel({
+  className = "",
+  mode = "widget",
+}: {
+  className?: string;
+  mode?: "page" | "widget";
+}) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
-  const reduce = useReducedMotion();
+  const reduce = !!useReducedMotion();
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -158,7 +192,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
       if (!res.ok || !res.body) {
         const detail = await res.text();
         setMessages(history);
-        setError(detail || "The assistant is unavailable right now. Try again in a moment.");
+        setError(detail || "I couldn't reach the server just now. Try again, or email me.");
         return;
       }
 
@@ -174,12 +208,12 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
 
       if (!acc.trim()) {
         setMessages(history);
-        setError("The assistant returned an empty reply. Try again, or email Abdullah.");
+        setError("I came back empty. Try again, or email me and I'll answer directly.");
       }
     } catch (err) {
       if ((err as Error).name === "AbortError") return;
       setMessages(history);
-      setError(`I couldn't reach the assistant. Check your connection, then try again.`);
+      setError(`I couldn't reach the server just now. Check your connection, then try again.`);
     } finally {
       abortRef.current = null;
       setBusy(false);
@@ -200,203 +234,281 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
   const lastUser = [...messages].reverse().find((m) => m.role === "user");
   const last = messages[messages.length - 1];
   const waiting = busy && last?.role === "assistant" && !last.content;
+  const started = messages.length > 0;
+  const page = mode === "page";
+
+  const form = (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        send(input);
+      }}
+      className={
+        page
+          ? "relative mx-auto w-full max-w-3xl px-4"
+          : "border-t border-white/10 p-3"
+      }
+    >
+      <div className="glass glass-dark flex items-end gap-2 rounded-full px-2 py-1.5 focus-within:border-neon/60 focus-within:shadow-neon">
+        <textarea
+          ref={inputRef}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              send(input);
+            }
+          }}
+          rows={1}
+          maxLength={400}
+          placeholder="Ask me about my projects, skills or availability"
+          aria-label="Your question"
+          className="max-h-32 min-w-0 flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-white outline-none placeholder:text-chrome"
+        />
+        {busy ? (
+          <button
+            type="button"
+            onClick={() => abortRef.current?.abort()}
+            aria-label="Stop replying"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-neon/60 hover:text-neon-soft"
+          >
+            <StopIcon />
+          </button>
+        ) : (
+          <button
+            type="submit"
+            disabled={!input.trim()}
+            aria-label="Send"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neon text-ink transition-colors hover:bg-neon-soft disabled:opacity-40"
+          >
+            <SendIcon />
+          </button>
+        )}
+      </div>
+      <p className="mt-2 text-center font-mono text-[12px] text-chrome">
+        AI version of me · enter to send
+      </p>
+    </form>
+  );
 
   return (
-    <div className={`flex min-h-0 flex-col ${className}`}>
-      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-5 sm:px-5 sm:py-6" aria-live="polite">
-        {messages.length === 0 && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 12 }}
+    <div className={page ? "flex min-h-dvh flex-col" : `flex min-h-0 flex-col ${className}`}>
+      {/* Slim bar once the conversation starts */}
+      <AnimatePresence>
+        {page && started && (
+          <motion.header
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="flex flex-col items-start"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease }}
+            className="sticky top-0 z-30 border-b border-white/10 bg-ink/70 backdrop-blur-xl"
           >
-            <div className="relative">
-              <span aria-hidden className="absolute -inset-2 rounded-full bg-accent/20 blur-xl" />
-              <Image
-                src="/bot.svg"
-                alt="Abdullah's AI assistant"
-                width={76}
-                height={76}
-                priority
-                className="relative h-[76px] w-[76px] rounded-full ring-1 ring-white/15"
-              />
-              <span className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full border-2 border-ink bg-emerald-400" />
-            </div>
-
-            <h3 className="mt-5 font-display text-[2.1rem] leading-[0.98] text-pearl">
-              Ask anything
-              <br />
-              <span className="italic text-silver">about Abdullah.</span>
-            </h3>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-silver/60">
-              Skills, projects, stack, education. Answers come from his CV and portfolio only.
-            </p>
-
-            <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-chrome/70">
-              try one
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {chips.map((c, i) => (
-                <motion.button
-                  key={c}
-                  type="button"
-                  onClick={() => send(c)}
-                  initial={reduce ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: 0.1 + i * 0.07, ease }}
-                  className="glass-soft rounded-full px-4 py-2.5 text-left text-[13px] leading-snug text-silver transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:text-pearl"
-                >
-                  {c}
-                </motion.button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-
-        {messages.map((m, i) =>
-          m.role === "user" ? (
-            <motion.div
-              key={m.id}
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease }}
-              className="flex justify-end"
-            >
-              <div className="max-w-[86%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-pearl px-4 py-3 text-[15px] leading-relaxed text-ink shadow-[0_18px_40px_-30px_rgba(255,255,255,0.8)]">
-                {m.content}
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key={m.id}
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease }}
-              className="group/msg flex items-start gap-3"
-            >
-              <Image
-                src="/bot.svg"
-                alt=""
-                width={30}
-                height={30}
-                className="mt-0.5 h-[30px] w-[30px] shrink-0 rounded-full ring-1 ring-white/15"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="mb-1.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-chrome">
-                  Assistant
-                  {busy && i === messages.length - 1 && !waiting && (
-                    <span className="h-1 w-1 animate-pulse rounded-full bg-accent" />
-                  )}
+            <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-5 py-3">
+              <MeAvatar size={34} />
+              <div className="min-w-0">
+                <p className="truncate font-display text-sm font-semibold text-white">Ask me anything</p>
+                <p className="flex items-center gap-1.5 font-mono text-[12px] text-chrome">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="ping-soft absolute inset-0 rounded-full bg-neon" />
+                    <span className="relative h-1.5 w-1.5 rounded-full bg-neon" />
+                  </span>
+                  online
                 </p>
-                <div className="rounded-2xl rounded-tl-md border border-white/10 bg-white/[0.05] px-4 py-3 text-silver/90">
-                  {m.content ? (
-                    <>
-                      <Rich text={m.content} />
-                      {busy && i === messages.length - 1 && (
-                        <span aria-hidden className="caret ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] bg-accent" />
-                      )}
-                    </>
-                  ) : waiting ? (
-                    <Dots />
-                  ) : null}
-                </div>
-                {m.content && !busy && (
-                  <button
-                    type="button"
-                    onClick={() => copy(m.id, m.content)}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 font-mono text-[10px] text-chrome/70 opacity-0 transition hover:text-pearl focus-visible:opacity-100 group-hover/msg:opacity-100"
-                    aria-label="Copy answer"
-                  >
-                    {copied === m.id ? <CheckIcon className="h-3 w-3" /> : <CopyIcon className="h-3 w-3" />}
-                    {copied === m.id ? "copied" : "copy"}
-                  </button>
-                )}
               </div>
-            </motion.div>
-          )
-        )}
-
-        {error && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease }}
-            className="rounded-2xl border border-rose-400/25 bg-rose-400/[0.06] p-4"
-          >
-            <p className="text-[13.5px] leading-relaxed text-silver/85">{error}</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {lastUser && (
-                <button
-                  type="button"
-                  onClick={() => send("", { retry: true })}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-silver transition hover:border-accent/50 hover:text-pearl"
-                >
-                  <RefreshIcon className="h-3 w-3" />
-                  try again
-                </button>
-              )}
               <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-chrome transition hover:border-white/30 hover:text-pearl"
+                href={profile.cvUrl}
+                download
+                className="link-neon ml-auto inline-flex items-center gap-1.5 font-mono text-[12px] text-silver"
               >
-                email instead
+                <DownloadIcon className="h-3.5 w-3.5" /> CV
               </a>
             </div>
-          </motion.div>
+          </motion.header>
         )}
+      </AnimatePresence>
 
-        <div ref={endRef} />
-      </div>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          send(input);
-        }}
-        className="border-t border-white/[0.08] bg-white/[0.03] p-3"
-      >
-        <div className="flex items-end gap-2 rounded-[22px] border border-white/10 bg-black/45 px-2 py-1.5 transition focus-within:border-accent/40 focus-within:bg-black/60 focus-within:shadow-[0_0_0_3px_rgba(91,140,255,0.08)]">
-          <textarea
-            ref={inputRef}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                send(input);
+      <div className={page ? "flex-1" : "min-h-0 flex-1 overflow-y-auto"}>
+        <div
+          className={
+            page
+              ? "mx-auto w-full max-w-3xl px-5 pb-[210px] pt-4"
+              : "space-y-5 px-4 py-5 sm:px-5 sm:py-6"
+          }
+          aria-live="polite"
+        >
+          {!started && (
+            <div
+              className={
+                page
+                  ? "flex min-h-[calc(100dvh-20rem)] flex-col items-center justify-center text-center"
+                  : "flex flex-col items-start"
               }
-            }}
-            rows={1}
-            maxLength={400}
-            placeholder="Ask about skills, projects or availability"
-            aria-label="Your question"
-            className="max-h-32 min-w-0 flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-pearl outline-none placeholder:text-chrome/70"
-          />
-          {busy ? (
-            <button
-              type="button"
-              onClick={() => abortRef.current?.abort()}
-              aria-label="Stop replying"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-silver transition duration-300 hover:border-white/40 hover:text-pearl"
             >
-              <StopIcon />
-            </button>
-          ) : (
-            <button
-              type="submit"
-              disabled={!input.trim()}
-              aria-label="Send"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pearl text-ink transition duration-300 hover:bg-white disabled:opacity-35"
-            >
-              <SendIcon />
-            </button>
+              <motion.div
+                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease }}
+                className="relative"
+              >
+                <span aria-hidden className="absolute -inset-3 rounded-full bg-neon/20 blur-2xl" />
+                <span
+                  aria-hidden
+                  className="ping-soft absolute inset-0 rounded-full border border-neon/60"
+                />
+                <MeAvatar size={page ? 84 : 64} className="relative" />
+              </motion.div>
+
+              <div className="mt-6">
+                <AskAnything reduce={reduce} />
+              </div>
+
+              <p className={`mt-4 max-w-md text-[15px] leading-relaxed text-silver ${page ? "mx-auto" : "text-left"}`}>
+                I&apos;m Abdullah. Ask about my projects, skills, stack or availability, and I&apos;ll
+                answer here.
+              </p>
+              <p className="mt-3 font-mono text-[12px] text-chrome">
+                AI version of me · answers come from my CV and projects
+              </p>
+
+              <div className={`mt-7 flex flex-wrap gap-2 ${page ? "justify-center" : ""}`}>
+                {chips.map((c, i) => (
+                  <motion.button
+                    key={c}
+                    type="button"
+                    onClick={() => send(c)}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: 0.35 + i * 0.06, ease }}
+                    className="glass neon-hover rounded-full px-4 py-2.5 text-left text-[13px] leading-snug text-silver hover:text-white"
+                  >
+                    {c}
+                  </motion.button>
+                ))}
+              </div>
+
+              <a
+                href={profile.cvUrl}
+                download
+                className="link-neon mt-6 inline-flex items-center gap-2 font-mono text-[12px] text-chrome"
+              >
+                <DownloadIcon className="h-3.5 w-3.5" /> Download CV
+              </a>
+            </div>
+          )}
+
+          {started && (
+            <div className="space-y-6 pt-6">
+              {messages.map((m, i) =>
+                m.role === "user" ? (
+                  <motion.div
+                    key={m.id}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, ease }}
+                    className="flex justify-end"
+                  >
+                    <div className="max-w-[86%] whitespace-pre-wrap rounded-2xl rounded-br-md border border-neon/25 bg-white/10 px-4 py-3 text-[15px] leading-relaxed text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md">
+                      {m.content}
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={m.id}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, ease }}
+                    className="group/msg flex items-start gap-3"
+                  >
+                    <MeAvatar size={32} online={false} className="mt-0.5" />
+                    <div className="min-w-0 flex-1">
+                      <p className="mb-1.5 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-chrome">
+                        Abdullah
+                        {busy && i === messages.length - 1 && !waiting && (
+                          <span className="h-1 w-1 animate-pulse rounded-full bg-neon" />
+                        )}
+                      </p>
+                      <div className="glass rounded-2xl rounded-tl-md px-4 py-3 text-silver">
+                        {m.content ? (
+                          <>
+                            <Rich text={m.content} />
+                            {busy && i === messages.length - 1 && (
+                              <span
+                                aria-hidden
+                                className="type-caret ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] bg-neon"
+                              />
+                            )}
+                          </>
+                        ) : waiting ? (
+                          <Dots />
+                        ) : null}
+                      </div>
+                      {m.content && !busy && (
+                        <button
+                          type="button"
+                          onClick={() => copy(m.id, m.content)}
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 font-mono text-[12px] text-chrome opacity-0 transition-colors hover:text-neon-soft focus-visible:opacity-100 group-hover/msg:opacity-100"
+                          aria-label="Copy answer"
+                        >
+                          {copied === m.id ? <CheckIcon className="h-3 w-3" /> : <CopyIcon className="h-3 w-3" />}
+                          {copied === m.id ? "copied" : "copy"}
+                        </button>
+                      )}
+                    </div>
+                  </motion.div>
+                )
+              )}
+
+              {error && (
+                <motion.div
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease }}
+                  className="rounded-2xl border border-rose-400/25 bg-rose-400/[0.06] p-4"
+                >
+                  <p className="text-[13.5px] leading-relaxed text-silver">{error}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {lastUser && (
+                      <button
+                        type="button"
+                        onClick={() => send("", { retry: true })}
+                        className="glass-soft inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[12px] text-silver transition-colors hover:border-neon/60 hover:text-neon-soft"
+                      >
+                        <RefreshIcon className="h-3 w-3" />
+                        try again
+                      </button>
+                    )}
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-3 py-1.5 font-mono text-[12px] text-chrome transition-colors hover:border-neon/50 hover:text-neon-soft"
+                    >
+                      email me instead
+                    </a>
+                  </div>
+                </motion.div>
+              )}
+
+              <div ref={endRef} />
+            </div>
+          )}
+
+          {!started && error && (
+            <div className="mt-6 rounded-2xl border border-rose-400/25 bg-rose-400/[0.06] p-4 text-[13.5px] text-silver">
+              {error}
+            </div>
           )}
         </div>
-        <p className="mt-2 text-center font-mono text-[10px] text-chrome/70">
-          grounded in his CV and projects · enter to send
-        </p>
-      </form>
+      </div>
+
+      {page ? (
+        <div className="pointer-events-none fixed inset-x-0 bottom-[104px] z-40">
+          <div className="pointer-events-auto bg-gradient-to-t from-ink via-ink to-transparent pb-3 pt-12">
+            {form}
+          </div>
+        </div>
+      ) : (
+        form
+      )}
     </div>
   );
 }

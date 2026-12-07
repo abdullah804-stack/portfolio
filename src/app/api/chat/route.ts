@@ -14,7 +14,7 @@ type Msg = { role: "user" | "assistant"; content: string };
  */
 const DEFAULT_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
 
-const FALLBACK = `I couldn't reach the assistant just now. Try again in a moment, or email ${profile.email}.`;
+const FALLBACK = `I couldn't reach my server just now. Try again in a moment, or email me at ${profile.email}.`;
 
 function models() {
   const configured = (process.env.GROQ_MODEL ?? "")
@@ -102,14 +102,14 @@ export async function POST(req: Request) {
   const key = process.env.GROQ_API_KEY;
   if (!key) {
     return new Response(
-      `The assistant is not configured on this deployment. Add GROQ_API_KEY, or email ${profile.email}.`,
+      `My assistant isn't configured on this deployment yet. Add GROQ_API_KEY, or email me at ${profile.email}.`,
       { status: 503 }
     );
   }
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (limited(ip)) {
-    return new Response("You're sending messages quickly. Wait a moment and try again.", {
+    return new Response("You're sending messages quickly. Give me a moment and try again.", {
       status: 429,
     });
   }
@@ -127,7 +127,7 @@ export async function POST(req: Request) {
     .map((m) => ({ role: m.role, content: m.content.slice(0, 800) }));
 
   if (!messages.length || messages[messages.length - 1].role !== "user") {
-    return new Response("Ask a question to get started.", { status: 400 });
+    return new Response("Ask me a question to get started.", { status: 400 });
   }
 
   const encoder = new TextEncoder();
