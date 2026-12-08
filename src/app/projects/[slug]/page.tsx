@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: Params) {
           <ProjectMedia
             name={project.name}
             video={project.video}
-            poster={project.poster}
+            poster={project.phonePoster ?? project.poster}
             controls
             sizes="(min-width: 1024px) 340px, 90vw"
           />

@@ -82,7 +82,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                       <ProjectMedia
                         name={project.name}
                         video={project.video}
-                        poster={project.poster}
+                        poster={project.phonePoster ?? project.poster}
                         sizes="(min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
                       />
                       <span

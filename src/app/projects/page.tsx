@@ -59,7 +59,7 @@ export default function ProjectsPage() {
             </div>
             <span className="nums label shrink-0">{String(web.length).padStart(2, "0")}</span>
           </div>
-          <div className="grid items-stretch gap-5 md:grid-cols-2 md:gap-6">
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6">
             {web.map((p, i) => (
               <ProjectCard key={p.slug} project={p} index={i} />
             ))}
@@ -84,7 +84,7 @@ export default function ProjectsPage() {
             </div>
             <span className="nums label shrink-0">{String(mobile.length).padStart(2, "0")}</span>
           </div>
-          <div className="grid items-stretch gap-5 md:grid-cols-2 md:gap-6">
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6">
             {mobile.map((p, i) => (
               <ProjectCard key={p.slug} project={p} index={i} />
             ))}
