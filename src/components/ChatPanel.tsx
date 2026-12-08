@@ -264,7 +264,7 @@ export default function ChatPanel({
           maxLength={400}
           placeholder="Ask me about my projects, skills or availability"
           aria-label="Your question"
-          className="max-h-32 min-w-0 flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-white outline-none placeholder:text-chrome"
+          className="max-h-32 min-w-0 flex-1 resize-none bg-transparent px-3 py-2.5 text-[16px] leading-relaxed text-white outline-none placeholder:text-chrome md:text-[15px]"
         />
         {busy ? (
           <button
@@ -449,7 +449,7 @@ export default function ChatPanel({
                         <button
                           type="button"
                           onClick={() => copy(m.id, m.content)}
-                          className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 font-mono text-[12px] text-chrome opacity-0 transition-colors hover:text-neon-soft focus-visible:opacity-100 group-hover/msg:opacity-100"
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1 font-mono text-[12px] text-chrome opacity-100 transition-colors hover:text-neon-soft focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                           aria-label="Copy answer"
                         >
                           {copied === m.id ? <CheckIcon className="h-3 w-3" /> : <CopyIcon className="h-3 w-3" />}
