@@ -24,6 +24,7 @@ export type Project = {
   video?: string; // short clip for the card and the full video on the detail page
   videoAspect?: "landscape" | "portrait"; // portrait clips get a phone frame
   poster?: string;
+  phonePoster?: string; // portrait crop that fills the phone frame on mobile projects
   carousel?: string[]; // app screens for projects without a video
   live?: string; // public URL; enables the Live status badge
   github?: string;
@@ -277,6 +278,7 @@ export const projects: Project[] = [
     video: "/videos/cleared-promo.mp4",
     videoAspect: "portrait",
     poster: "/posters/cleared.png",
+    phonePoster: "/posters/cleared-phone.png",
     carousel: ["/posters/cleared.png"],
     github: "https://github.com/abdullah804-stack/Cleared",
   },
@@ -330,6 +332,7 @@ export const projects: Project[] = [
     video: "/videos/invoxa-promo.mp4",
     videoAspect: "portrait",
     poster: "/posters/invoxa.png",
+    phonePoster: "/posters/invoxa-phone.png",
     carousel: ["/posters/invoxa.png"],
     github: "https://github.com/abdullah804-stack/invoxa-plan",
   },
