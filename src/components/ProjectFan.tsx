@@ -7,10 +7,10 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { projects } from "@/data/projects";
 
 const CARDS = [
-  { slug: "dealflow", poster: "/posters/dealflow.png", name: "DealFlow", className: "left-0 top-[54px] -rotate-[7deg]", depth: 0.4 },
-  { slug: "fluxo", poster: "/posters/fluxo.png", name: "Fluxo", className: "left-[24%] top-[2px] rotate-[4deg]", depth: 1 },
-  { slug: "cleared", poster: "/posters/cleared.png", name: "Cleared", className: "left-[48%] top-[64px] -rotate-[2deg]", depth: 0.7 },
-  { slug: "invoxa", poster: "/posters/invoxa.png", name: "Invoxa", className: "left-[72%] top-[18px] rotate-[7deg]", depth: 1.25 },
+  { slug: "dealflow", poster: "/posters/dealflow.png", name: "DealFlow", className: "left-0 top-[30px] -rotate-[7deg]", depth: 0.4 },
+  { slug: "fluxo", poster: "/posters/fluxo.png", name: "Fluxo", className: "left-[23%] top-0 rotate-[4deg]", depth: 1 },
+  { slug: "cleared", poster: "/posters/cleared.png", name: "Cleared", className: "left-[46%] top-[36px] -rotate-[2deg]", depth: 0.7 },
+  { slug: "invoxa", poster: "/posters/invoxa.png", name: "Invoxa", className: "left-[69%] top-[8px] rotate-[7deg]", depth: 1.25 },
 ];
 
 /** A fan of real posters, floating slowly with a gentle pointer parallax. */
@@ -52,27 +52,27 @@ export default function ProjectFan() {
           mx.set(0);
           my.set(0);
         }}
-        className="relative h-[300px] sm:h-[330px]"
+        className="relative h-[140px] sm:h-[185px]"
       >
         {CARDS.map((card, i) => (
           <motion.div
             key={card.slug}
             style={reduce ? { zIndex: i } : { x: shifts[i].x, y: shifts[i].y, zIndex: i }}
-            className={`absolute ${card.className}`}
+            className={`absolute w-[31%] ${card.className}`}
           >
             <Link
               href={`/projects/${card.slug}`}
               aria-label={`${card.name} case study`}
-              className="glass neon-hover float-slow group block w-[136px] rounded-[16px] p-2 sm:w-[152px]"
+              className="glass neon-hover float-slow group block w-full rounded-[14px] p-1.5 sm:rounded-[16px] sm:p-2"
               style={{ animationDelay: `${i * 0.7}s` }}
             >
-              <span className="relative block aspect-[4/5] overflow-hidden rounded-[10px] bg-coal">
+              <span className="relative block aspect-[3/2] overflow-hidden rounded-[8px] bg-coal sm:rounded-[10px]">
                 <Image
                   src={card.poster}
                   alt=""
                   fill
-                  sizes="(min-width: 640px) 152px, 136px"
-                  className="object-cover object-top opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                  sizes="(min-width: 640px) 185px, 40vw"
+                  className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
                 />
                 <span
                   aria-hidden
