@@ -31,7 +31,7 @@ export default function OrbitPortrait() {
   return (
     <div
       aria-hidden
-      className="relative mx-auto flex aspect-square w-full max-w-[320px] items-center justify-center"
+      className="relative mx-auto flex aspect-square w-full max-w-[320px] items-center justify-center max-[360px]:scale-[0.84]"
     >
       <div className="glow-breathe pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(closest-side,rgba(45,156,255,0.2),transparent_72%)] blur-2xl" />
 

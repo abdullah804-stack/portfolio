@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckIcon, CopyIcon, DownloadIcon, RefreshIcon, SendIcon, StopIcon } from "./icons";
@@ -345,6 +346,29 @@ export default function ChatPanel({
                   : "flex flex-col items-start"
               }
             >
+              {page && (
+                <div className="relative mb-5 lg:hidden">
+                  <span
+                    aria-hidden
+                    className="absolute -inset-4 rounded-full bg-neon/20 blur-2xl"
+                  />
+                  <span className="relative block h-28 w-28 overflow-hidden rounded-full border border-white/25 bg-[radial-gradient(circle_at_50%_18%,rgba(45,156,255,0.28),rgba(5,6,8,0.96)_72%)] shadow-glass">
+                    <Image
+                      src="/me.png"
+                      alt="Muhammad Abdullah"
+                      fill
+                      priority
+                      sizes="112px"
+                      className="object-cover object-top"
+                    />
+                  </span>
+                  <span
+                    aria-hidden
+                    className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-ink bg-neon"
+                  />
+                </div>
+              )}
+
               {!page && (
                 <motion.div
                   initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
