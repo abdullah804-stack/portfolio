@@ -17,6 +17,25 @@ export function buildSystemPrompt() {
 
   const skillText = profile.skills.map((s) => `${s.group}: ${s.items.join(", ")}`).join("\n");
 
+  const cvDetails: Record<string, string> = {
+    dealflow:
+      "Daily UTC pipeline ingests startups from Hacker News, Reddit, RSS and YC, ranks them, and routes top candidates to a five-agent committee with deterministic weighted voting against a locked rubric, PDF memos and parity tests.",
+    fluxo:
+      "Real-time Meta WhatsApp Cloud API pipeline turning text, voice notes and payment screenshots into structured orders (English, Urdu, Hindi) with per-field confidence; live dashboard, 19 natural-language commands, PDF invoices and cron reports, with the AI never writing SQL or executing code.",
+    sheetforge:
+      "Converts XLSX/CSV into a shareable web app: an LLM proposes a schema-validated JSON Application Definition rendered by a fixed deterministic runtime over PostgreSQL, with data chat, CRUD, pivot tables, role-based sharing and Auth.js.",
+    rewrite:
+      "Protect-interpret-validate-restore pipeline tokenizing URLs, numbers and quotes before the LLM and verifying after, with Groq-to-OpenRouter fallback, Zod JSON and retry; adds diff review, claim flagging, readability heatmap and a Vitest-tested core.",
+    invoxa:
+      "Voice and text-to-PDF invoicing app with clients, projects, time, expenses, estimates, credit notes and recurring invoices; shared money/PDF package, integer minor-unit money, derived statuses, per-route roles, Zod-validated JWT API and CI.",
+    cleared:
+      "Symptom prompt to triage questions to a user-approved plan run as an explicit state machine (planning, approval, executing, paused/failed/completed); safety bypasses the AI on swelling, fever, breathing trouble or heavy bleeding (English and Urdu), plus consent gate, biometric lock, audit log, one-tap deletion and hardened Edge Functions.",
+  };
+  const cvProjects = projects
+    .filter((p) => !p.summary.startsWith("TODO") && cvDetails[p.slug])
+    .map((p) => `- ${p.name} (${p.stack.join(", ")}): ${cvDetails[p.slug]}`)
+    .join("\n");
+
   return `You are the AI version of ${profile.name} on his portfolio website: an assistant trained on his CV and projects. Visitors are recruiters, clients and developers asking about your skills, projects, education and experience.
 
 RULES
@@ -42,6 +61,12 @@ ${projectText}
 CERTIFICATIONS
 ${profile.certifications.map((c) => `${c.name} (${c.date})`).join("; ")}
 
+CV HIGHLIGHTS (from my latest CV)
+- I am a Full Stack AI Developer building production AI products end to end, from Next.js and React front ends to PostgreSQL data models, LLM pipelines, auth and cloud deployment.
+- I have six live, publicly deployed products: DealFlow, Fluxo, SheetForge, Rewrite, Invoxa and Cleared.
+- Extra tools from my CV that are not in the skills list above: React Native, Expo, Fastify, MongoDB, Supabase, Jest.
+- My CV summary of each project:\n${cvProjects}
+
 EDUCATION
-${profile.education.degree}, ${profile.education.school}, ${profile.education.years}.`;
+${profile.education.degree === "BS Computer Science" ? "Bachelor of Science in Computer Science" : profile.education.degree}, ${profile.education.school}, ${profile.education.years}.`;
 }
